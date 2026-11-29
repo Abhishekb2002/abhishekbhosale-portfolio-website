@@ -1,324 +1,1466 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek Bhosale | Software Developer</title>
 
-    <meta name="description"
-        content="Abhishek Rajendra Bhosale - Software Developer, Java Developer, Backend Developer and Spring Boot Developer.">
+<meta name="description" content="Abhishek Rajendra Bhosale - Java Software Developer at WovV Technologies.">
 
-    <title>Abhishek Bhosale | Software Developer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- <link rel="stylesheet" href="./style.css"> -->
-    <link rel="stylesheet" type="text/css" href="https://abhishekb2002.github.io/abhishekbhosale-portfolio-website/style.css?v=20261129">
+<style>
 
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+/* =========================================
+   PORTFOLIO - PROFESSIONAL DARK THEME
+========================================= */
 
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+:root {
+    --bg: #060b14;
+    --bg2: #0a1220;
+    --bg3: #0e1a2e;
+    --card: #0d1627;
+    --card2: #101e33;
+    --border: rgba(56,189,248,.12);
+    --border2: rgba(56,189,248,.25);
+    --primary: #38bdf8;
+    --primary2: #0ea5e9;
+    --accent: #a78bfa;
+    --green: #34d399;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --muted2: #94a3b8;
+    --font: 'Outfit', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --radius: 16px;
+    --transition: all .3s ease;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background: rgba(56,189,248,.3);
+    color: white;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary2);
+    border-radius: 99px;
+}
+
+.wrap {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+section {
+    position: relative;
+    padding: 100px 0;
+    z-index: 1;
+}
+
+/* ANIMATED BACKGROUND */
+
+#canvas-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cursor, .cursor-ring {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+}
+
+.cursor {
+    width: 9px;
+    height: 9px;
+    background: var(--primary);
+    z-index: 9999;
+}
+
+.cursor-ring {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--primary);
+    z-index: 9998;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(6,11,20,.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+nav.scrolled {
+    box-shadow: 0 8px 30px rgba(0,0,0,.3);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: white;
+}
+
+.logo .dot {
+    color: var(--primary);
+}
+
+#navlinks {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+#navlinks a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted2);
+    transition: var(--transition);
+}
+
+#navlinks a:hover,
+#navlinks a.active {
+    color: var(--primary);
+}
+
+#navlinks .nav-gh {
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 9px 16px;
+    color: var(--primary);
+}
+
+#menu {
+    display: none;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 24px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 145px 0 90px;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: .10;
+    pointer-events: none;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr .85fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border2);
+    background: rgba(56,189,248,.06);
+    color: var(--primary);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,100% {
+        box-shadow: 0 0 0 0 rgba(52,211,153,.4);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(52,211,153,0);
+    }
+}
+
+.hero-name {
+    font-size: clamp(45px,6vw,78px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -3px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    background: linear-gradient(110deg,var(--primary),var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-role {
+    color: var(--primary);
+    font-family: var(--mono);
+    font-size: clamp(14px,2vw,20px);
+    min-height: 38px;
+    margin-bottom: 20px;
+}
+
+.cursor-blink {
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.hero-desc {
+    color: var(--muted2);
+    font-size: 17px;
+    max-width: 620px;
+    margin-bottom: 30px;
+}
+
+.hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-primary,
+.btn-ghost,
+.btn-download,
+.btn-view,
+.btn-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.btn-primary,
+.btn-download,
+.btn-send {
+    background: linear-gradient(135deg,var(--primary),var(--primary2));
+    color: var(--bg);
+    border: 1px solid transparent;
+}
+
+.btn-ghost,
+.btn-view {
+    background: rgba(56,189,248,.04);
+    border: 1px solid var(--border2);
+    color: var(--text);
+}
+
+.btn-primary:hover,
+.btn-ghost:hover,
+.btn-download:hover,
+.btn-view:hover,
+.btn-send:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(56,189,248,.18);
+    border-color: var(--primary);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 38px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.stat-num {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--muted2);
+}
+
+/* PROFILE CARD */
+
+.hero-card-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+}
+
+.hero-card {
+    position: relative;
+    padding: 32px;
+    border-radius: 24px;
+    background: linear-gradient(145deg,var(--card2),var(--card));
+    border: 1px solid var(--border2);
+    text-align: center;
+    box-shadow: 0 0 50px rgba(56,189,248,.08);
+}
+
+.hero-avatar {
+    display: block;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    padding: 4px;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 30px rgba(56,189,248,.2);
+}
+
+.hero-card-name {
+    font-size: 23px;
+    font-weight: 700;
+    color: white;
+}
+
+.hero-card-role {
+    font-size: 14px;
+    color: var(--primary);
+    margin: 5px 0 20px;
+}
+
+.hero-card-info {
+    display: grid;
+    gap: 12px;
+    text-align: left;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted2);
+    font-size: 14px;
+}
+
+.info-row i {
+    color: var(--primary);
+    width: 20px;
+    text-align: center;
+}
+
+.hero-card-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.card-link {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.card-link:hover {
+    background: rgba(56,189,248,.1);
+    color: var(--primary);
+}
+
+.tech-float {
+    position: absolute;
+    z-index: 3;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: var(--card2);
+    border: 1px solid var(--border2);
+    color: var(--primary);
+    font-family: var(--mono);
+    font-size: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.3);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* SECTION HEADINGS */
+
+.section-label {
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    color: white;
+    font-size: clamp(30px,4vw,43px);
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+}
+
+.section-line {
+    width: 65px;
+    height: 4px;
+    border-radius: 10px;
+    background: linear-gradient(90deg,var(--primary),var(--accent));
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading .section-line {
+    margin: 0 auto;
+}
+
+/* ABOUT */
+
+.about-section {
+    background: rgba(10,18,32,.7);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+}
+
+.about-text p {
+    color: var(--muted2);
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.about-text strong {
+    color: var(--text);
+}
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.highlight-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: var(--transition);
+}
+
+.highlight-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.highlight-card i {
+    color: var(--primary);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.highlight-card h4 {
+    font-size: 15px;
+    color: white;
+    margin-bottom: 6px;
+}
+
+.highlight-card p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* TECHNICAL SKILLS */
+
+.skill-group {
+    margin-bottom: 25px;
+}
+
+.skill-group-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.skill-bar-item {
+    margin-bottom: 16px;
+}
+
+.skill-bar-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.skill-bar-name {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.skill-bar-pct {
+    color: var(--primary);
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+.skill-track {
+    height: 7px;
+    background: var(--bg3);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    width: var(--w);
+    background: linear-gradient(90deg,var(--primary2),var(--accent));
+    border-radius: 10px;
+}
+
+.motion .skill-fill {
+    width: 0;
+    transition: width 1.3s ease;
+}
+
+.motion .skill-fill.animated {
+    width: var(--w);
+}
+
+.tech-cloud,
+.timeline-tags,
+.project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech-pill,
+.tag,
+.stack-tag {
+    padding: 5px 11px;
+    background: rgba(56,189,248,.06);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    transition: var(--transition);
+}
+
+.tech-pill:hover,
+.tag:hover,
+.stack-tag:hover {
+    border-color: var(--primary);
+    background: rgba(56,189,248,.12);
+}
+
+/* EXPERIENCE */
+
+.timeline {
+    position: relative;
+    padding-left: 32px;
+    border-left: 2px solid var(--border2);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 9px;
+    width: 14px;
+    height: 14px;
+    background: var(--primary);
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--primary);
+}
+
+.timeline-date {
+    color: var(--primary);
+    font-family: var(--mono);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.timeline-card {
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.timeline-card:hover {
+    border-color: var(--border2);
+    box-shadow: 0 0 30px rgba(56,189,248,.06);
+}
+
+.timeline-role {
+    font-size: 23px;
+    font-weight: 700;
+    color: white;
+}
+
+.timeline-company {
+    color: var(--primary);
+    font-size: 16px;
+    margin: 6px 0 10px;
+}
+
+.timeline-period {
+    display: inline-block;
+    font-size: 12px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted2);
+    background: var(--bg2);
+}
+
+.current-period {
+    color: var(--green);
+    border-color: rgba(52,211,153,.25);
+}
+
+.timeline-desc {
+    color: var(--muted2);
+    margin: 18px 0;
+    font-size: 15px;
+}
+
+.timeline-desc ul {
+    list-style: none;
+    margin-top: 14px;
+}
+
+.timeline-desc li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+.timeline-desc li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+}
+
+/* PROJECTS */
+
+.projects-section {
+    background: rgba(10,18,32,.7);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 22px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 26px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,var(--primary),var(--accent));
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--border2);
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.project-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    border-radius: 12px;
+    color: var(--primary);
+    background: rgba(56,189,248,.08);
+    border: 1px solid var(--border);
+}
+
+.project-links {
+    display: flex;
+    gap: 15px;
+}
+
+.proj-link {
+    color: var(--muted2);
+    font-size: 19px;
+}
+
+.proj-link:hover {
+    color: var(--primary);
+}
+
+.project-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.project-desc {
+    font-size: 14px;
+    color: var(--muted2);
+    margin-bottom: 22px;
+    flex: 1;
+}
+
+.projects-cta {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* EDUCATION */
+
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 22px;
+}
+
+.edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 27px;
+    transition: var(--transition);
+}
+
+.edu-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.edu-icon {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.edu-degree {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.edu-school {
+    color: var(--muted2);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.edu-year {
+    color: var(--primary);
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.edu-result {
+    color: var(--green);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* RESUME */
+
+.resume-section {
+    background: rgba(10,18,32,.7);
+}
+
+.resume-box {
+    max-width: 760px;
+    margin: auto;
+}
+
+.resume-preview {
+    text-align: center;
+    padding: 45px 30px;
+    border: 1px solid var(--border2);
+    border-radius: 24px;
+    background: linear-gradient(145deg,var(--card2),var(--card));
+}
+
+.resume-icon {
+    font-size: 55px;
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+.resume-preview h3 {
+    color: white;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.resume-preview p {
+    color: var(--muted2);
+    font-size: 15px;
+}
+
+.resume-meta {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 22px 0;
+    color: var(--muted2);
+    font-size: 13px;
+}
+
+.resume-meta i {
+    color: var(--primary);
+}
+
+.resume-btns {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contact-text > p {
+    color: var(--muted2);
+    margin-bottom: 30px;
+}
+
+.contact-items {
+    display: grid;
+    gap: 16px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.ci-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: rgba(56,189,248,.08);
+    border-radius: 9px;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.ci-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ci-text small {
+    display: block;
+    color: var(--muted2);
+    font-size: 12px;
+}
+
+.ci-text a:hover {
+    color: var(--primary);
+}
+
+.contact-socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    color: var(--primary);
+    font-size: 19px;
+    transition: var(--transition);
+}
+
+.social-icon:hover {
+    background: var(--primary);
+    color: var(--bg);
+    transform: translateY(-3px);
+}
+
+.contact-form {
+    background: var(--card);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.contact-form h3 {
+    color: white;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 8px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 12px rgba(56,189,248,.1);
+}
+
+.form-group textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.btn-send {
+    width: 100%;
+}
+
+#formStatus {
+    color: var(--muted2);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    position: relative;
+    z-index: 1;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--muted2);
+    font-size: 13px;
+}
+
+.footer-inner a:hover {
+    color: var(--primary);
+}
+
+/* REVEAL ANIMATION */
+
+.motion .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.motion .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 1000px) {
+    .hero-grid {
+        gap: 35px;
+    }
+
+    #navlinks {
+        gap: 15px;
+    }
+
+    .about-grid {
+        gap: 30px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .edu-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width: 768px) {
+    section {
+        padding: 70px 0;
+    }
+
+    #menu {
+        display: block;
+    }
+
+    #navlinks {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 25px 5%;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border2);
+    }
+
+    #navlinks.open {
+        display: flex;
+    }
+
+    #navlinks a {
+        display: block;
+        padding: 8px;
+    }
+
+    .hero {
+        padding-top: 125px;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-name {
+        font-size: 49px;
+        letter-spacing: -2px;
+    }
+
+    .hero-card-wrap {
+        margin-top: 20px;
+    }
+
+    .hero-stats {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .hero-card {
+        padding: 25px;
+    }
+
+    .tech-float {
+        font-size: 10px;
+    }
+
+    .projects-grid,
+    .edu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        padding-left: 20px;
+    }
+
+    .timeline-item::before {
+        left: -28px;
+    }
+
+    .timeline-card {
+        padding: 20px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cursor,
+    .cursor-ring {
+        display: none;
+    }
+}
+
+@media(max-width: 400px) {
+    .hero-name {
+        font-size: 40px;
+    }
+
+    .about-highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-btns a {
+        flex: 1;
+        padding: 12px;
+    }
+
+    .hero-eyebrow {
+        font-size: 11px;
+    }
+
+    .contact-form {
+        padding: 18px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .motion .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .motion .skill-fill {
+        width: var(--w);
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="canvas-bg" aria-hidden="true"></canvas>
 
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
+<!-- NAVIGATION -->
 
-    <!-- ANIMATED BACKGROUND -->
+<nav id="navbar">
+    <div class="wrap">
+        <div class="nav-inner">
 
-    <canvas id="canvas-bg" aria-hidden="true"></canvas>
+            <a href="#hero" class="logo">
+                AB<span class="dot">.</span>
+            </a>
 
-    <!-- NAVIGATION -->
+            <button id="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
 
-    <nav id="navbar">
-        <div class="wrap">
-            <div class="nav-inner">
+            <ul id="navlinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <a class="nav-gh" href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </li>
+            </ul>
 
-                <a href="#hero" class="logo">
-                    AB<span class="dot">.</span>
-                </a>
-
-                <button id="menu"
-                    aria-label="Toggle navigation"
-                    aria-controls="navlinks"
-                    aria-expanded="false">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-
-                <ul id="navlinks">
-
-                    <li><a href="#about">About</a></li>
-
-                    <li><a href="#experience">Experience</a></li>
-
-                    <li><a href="#projects">Projects</a></li>
-
-                    <li><a href="#education">Education</a></li>
-
-                    <li><a href="#resume">Resume</a></li>
-
-                    <li><a href="#contact">Contact</a></li>
-
-                    <li>
-                        <a href="https://github.com/Abhishekb2002"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="nav-gh">
-
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                    </li>
-
-                </ul>
-            </div>
         </div>
-    </nav>
+    </div>
+</nav>
 
-    <!-- ========================================
-                    HERO SECTION
-    ========================================= -->
+<!-- HERO SECTION -->
 
-    <section class="hero" id="hero">
+<section class="hero" id="hero">
 
-        <div class="orb"
-            style="width:500px;height:500px;background:var(--primary);top:-150px;right:10%">
-        </div>
+    <div class="orb" style="width:500px;height:500px;background:var(--primary);top:-150px;right:10%"></div>
 
-        <div class="orb"
-            style="width:400px;height:400px;background:var(--accent);bottom:-100px;left:5%">
-        </div>
+    <div class="orb" style="width:400px;height:400px;background:var(--accent);bottom:-100px;left:5%"></div>
 
-        <div class="wrap">
+    <div class="wrap">
+        <div class="hero-grid">
 
-            <div class="hero-grid">
+            <div>
 
-                <div>
+                <div class="hero-eyebrow">
+                    <span class="pulse"></span>
+                    Software Developer at WovV Technologies
+                </div>
 
-                    <div class="hero-eyebrow">
+                <h1 class="hero-name">
+                    Abhishek<br>
+                    <span class="highlight">Rajendra Bhosale</span>
+                </h1>
 
-                        <span class="pulse"></span>
+                <p class="hero-role">
+                    &gt; <span id="typed-role">Java Developer</span>
+                    <span class="cursor-blink">|</span>
+                </p>
 
-                        Software Developer at WovV Technologies
+                <p class="hero-desc">
+                    Passionate Software Developer specializing in enterprise
+                    backend applications, scalable REST APIs, database
+                    integration and microservices architecture. Experienced in
+                    <strong style="color:var(--primary)">Java</strong>,
+                    <strong style="color:var(--accent)">Spring Boot</strong>,
+                    <strong style="color:var(--green)">MySQL</strong>
+                    and enterprise software development.
+                </p>
 
+                <div class="hero-btns">
+
+                    <a href="#contact" class="btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Get In Touch
+                    </a>
+
+                    <a href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                        <i class="fab fa-github"></i>
+                        GitHub
+                    </a>
+
+                    <a href="https://drive.google.com/uc?export=download&amp;id=1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        Resume
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <div class="stat-num" id="exp">3</div>
+                        <div class="stat-label">Months at WovV (Approx.)</div>
                     </div>
 
-                    <h1 class="hero-name">
-
-                        Abhishek<br>
-
-                        <span class="highlight">
-                            Rajendra Bhosale
-                        </span>
-
-                    </h1>
-
-                    <p class="hero-role" id="typed-role">
-                        &gt; Java Developer
-                    </p>
-
-                    <p class="hero-desc">
-
-                        Passionate Software Developer specializing in
-                        enterprise backend applications, scalable REST APIs,
-                        database integration and microservices architecture.
-
-                        Experienced in
-
-                        <strong style="color:var(--primary)">
-                            Java
-                        </strong>,
-
-                        <strong style="color:var(--accent)">
-                            Spring Boot
-                        </strong>,
-
-                        <strong style="color:var(--green)">
-                            MySQL
-                        </strong>
-
-                        and building reliable enterprise software solutions.
-
-                    </p>
-
-                    <div class="hero-btns">
-
-                        <a href="#contact" class="btn-primary">
-
-                            <i class="fa-solid fa-paper-plane"></i>
-
-                            Get In Touch
-
-                        </a>
-
-                        <a href="https://github.com/Abhishekb2002"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-ghost">
-
-                            <i class="fab fa-github"></i>
-
-                            GitHub
-
-                        </a>
-
-                        <a href="https://drive.google.com/uc?export=download&amp;id=1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-ghost">
-
-                            <i class="fa-solid fa-file-arrow-down"></i>
-
-                            Resume
-
-                        </a>
-
+                    <div>
+                        <div class="stat-num">6+</div>
+                        <div class="stat-label">Projects</div>
                     </div>
 
-                    <div class="hero-stats">
-
-                        <div>
-
-                            <div class="stat-num" id="exp">
-                                9
-                            </div>
-
-                            <div class="stat-label">
-                                Months Experience (Approx.)
-                            </div>
-
-                        </div>
-
-                        <div>
-
-                            <div class="stat-num">
-                                6<span>+</span>
-                            </div>
-
-                            <div class="stat-label">
-                                Projects
-                            </div>
-
-                        </div>
-
-                        <div>
-
-                            <div class="stat-num">
-                                20<span>+</span>
-                            </div>
-
-                            <div class="stat-label">
-                                Technologies
-                            </div>
-
-                        </div>
-
+                    <div>
+                        <div class="stat-num">20+</div>
+                        <div class="stat-label">Technologies</div>
                     </div>
 
                 </div>
 
-                <!-- PROFILE CARD -->
+            </div>
 
-                <div class="hero-card-wrap">
+            <div class="hero-card-wrap">
 
-                    <span class="tech-float"
-                        style="top:12%;right:-10px">
+                <span class="tech-float" style="top:12%;right:-10px">
+                    ☕ Java
+                </span>
 
-                        ☕ Java
+                <span class="tech-float" style="bottom:18%;left:-15px;animation-delay:2s">
+                    Spring Boot
+                </span>
 
-                    </span>
+                <div class="hero-card">
 
-                    <span class="tech-float"
-                        style="bottom:18%;left:-20px;animation-delay:2s">
+                    <img src="./Abhi.jpeg" class="hero-avatar" alt="Abhishek Rajendra Bhosale">
 
-                        Spring Boot
+                    <div class="hero-card-name">
+                        Abhishek Rajendra Bhosale
+                    </div>
 
-                    </span>
+                    <div class="hero-card-role">
+                        Software Developer — Java
+                    </div>
 
-                    <div class="hero-card">
+                    <div class="hero-card-info">
 
-                        <img src="./Abhi.jpeg"
-                            alt="Abhishek Rajendra Bhosale"
-                            class="hero-avatar">
-
-                        <div class="hero-card-name">
-
-                            Abhishek Rajendra Bhosale
-
+                        <div class="info-row">
+                            <i class="fa-solid fa-building"></i>
+                            WovV Technologies
                         </div>
 
-                        <div class="hero-card-role">
-
-                            Software Developer — Java
-
+                        <div class="info-row">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Pune, Maharashtra, India
                         </div>
 
-                        <div class="hero-card-info">
-
-                            <div class="info-row">
-
-                                <i class="fa-solid fa-building"></i>
-
-                                WovV Technologies
-
-                            </div>
-
-                            <div class="info-row">
-
-                                <i class="fa-solid fa-location-dot"></i>
-
-                                Pune, Maharashtra, India
-
-                            </div>
-
-                            <div class="info-row">
-
-                                <i class="fa-solid fa-graduation-cap"></i>
-
-                                BE Computer Engineering
-
-                            </div>
-
-                            <div class="info-row">
-
-                                <i class="fa-solid fa-circle"
-                                    style="color:var(--green);font-size:0.5rem">
-                                </i>
-
-                                Currently Working
-
-                            </div>
-
+                        <div class="info-row">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            BE Computer Engineering
                         </div>
 
-                        <div class="hero-card-links">
-
-                            <a href="https://github.com/Abhishekb2002"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="card-link card-link-gh">
-
-                                <i class="fab fa-github"></i>
-
-                                GitHub
-
-                            </a>
-
-                            <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="card-link card-link-li">
-
-                                <i class="fab fa-linkedin"></i>
-
-                                LinkedIn
-
-                            </a>
-
+                        <div class="info-row">
+                            <i class="fa-solid fa-circle" style="color:var(--green);font-size:9px"></i>
+                            Currently Working
                         </div>
+
+                    </div>
+
+                    <div class="hero-card-links">
+
+                        <a href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer" class="card-link">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/" target="_blank" rel="noopener noreferrer" class="card-link">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
 
                     </div>
 
@@ -327,2796 +1469,1532 @@
             </div>
 
         </div>
+    </div>
+</section>
 
-    </section>
+<!-- ABOUT SECTION -->
 
-    <!-- ========================================
-                    ABOUT SECTION
-    ========================================= -->
+<section class="about-section" id="about">
+    <div class="wrap">
+        <div class="about-grid">
 
-    <section class="about-section" id="about">
+            <div class="about-text reveal">
 
-        <div class="wrap">
-
-            <div class="about-grid">
-
-                <div class="about-text reveal">
-
-                    <div class="section-label">
-                        About Me
-                    </div>
-
-                    <h2 class="section-title">
-
-                        Crafting Code that<br>
-
-                        Scales &amp; Performs
-
-                    </h2>
-
-                    <div class="section-line"></div>
-
-                    <p>
-
-                        I am a passionate
-
-                        <strong>Software Developer — Java</strong>
-
-                        currently working at
-
-                        <strong>WovV Technologies</strong>,
-
-                        contributing to enterprise backend development,
-                        REST API implementation, database integration,
-                        and scalable application development.
-
-                    </p>
-
-                    <p>
-
-                        My technical expertise includes Java, Spring Boot,
-                        Microservices, Hibernate, Spring Data JPA,
-                        MySQL, REST APIs and enterprise application
-                        architecture.
-
-                    </p>
-
-                    <p>
-
-                        I have hands-on experience in developing
-                        Controller–Service–DAO based applications,
-                        configurable business rules, multitenant systems,
-                        third-party API integrations, database migration,
-                        API performance analysis and backend troubleshooting.
-
-                    </p>
-
-                    <p>
-
-                        Previously, I worked with
-
-                        <strong>
-                            GrowingFlowers Software Solutions LLP
-                        </strong>
-
-                        and
-
-                        <strong>HulkHire</strong>,
-
-                        where I gained practical experience in backend
-                        development, secure REST APIs, database management,
-                        and software development best practices.
-
-                    </p>
-
-                    <div class="about-highlights">
-
-                        <div class="highlight-card">
-
-                            <i class="fa-solid fa-server"></i>
-
-                            <h4>Backend Development</h4>
-
-                            <p>
-                                Java, Spring Boot, JAX-RS, REST APIs
-                            </p>
-
-                        </div>
-
-                        <div class="highlight-card">
-
-                            <i class="fa-solid fa-cubes"></i>
-
-                            <h4>Microservices</h4>
-
-                            <p>
-                                Distributed systems and scalable architecture
-                            </p>
-
-                        </div>
-
-                        <div class="highlight-card">
-
-                            <i class="fa-solid fa-database"></i>
-
-                            <h4>Database Engineering</h4>
-
-                            <p>
-                                MySQL, PostgreSQL, Redis, SQL
-                            </p>
-
-                        </div>
-
-                        <div class="highlight-card">
-
-                            <i class="fa-solid fa-cloud"></i>
-
-                            <h4>Cloud &amp; DevOps</h4>
-
-                            <p>
-                                AWS, Docker, Jenkins, Git, Maven
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- ========================================
-                        TECHNICAL SKILLS
-                ========================================= -->
-
-                <div class="skills-column reveal">
-
-                    <div class="section-label">
-
-                        Technical Skills
-
-                    </div>
-
-                    <h2 class="section-title">
-
-                        Expertise &amp; Proficiency
-
-                    </h2>
-
-                    <div class="section-line"></div>
-
-                    <!-- PROGRAMMING LANGUAGES -->
-
-                    <div class="skill-group">
-
-                        <div class="skill-group-title">
-
-                            // Programming Languages
-
-                        </div>
-
-                        <div class="skill-bar-item">
-
-                            <div class="skill-bar-header">
-
-                                <span class="skill-bar-name">
-
-                                    <i class="fab fa-java"></i>
-
-                                    Java
-
-                                </span>
-
-                                <span class="skill-bar-pct">
-                                    90%
-                                </span>
-
-                            </div>
-
-                            <div class="skill-track">
-
-                                <div class="skill-fill"
-                                    style="--w:90%">
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="skill-bar-item">
-
-                            <div class="skill-bar-header">
-
-                                <span class="skill-bar-name">
-
-                                    <i class="fab fa-js"></i>
-
-                                    JavaScript
-
-                                </span>
-
-                                <span class="skill-bar-pct">
-                                    75%
-                                </span>
-
-                            </div>
-
-                            <div class="skill-track">
-
-                                <div class="skill-fill"
-                                    style="--w:75%">
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="skill-bar-item">
-
-                            <div class="skill-bar-header">
-
-                                <span class="skill-bar-name">
-                                    C / C++
-                                </span>
-
-                                <span class="skill-bar-pct">
-                                    70%
-                                </span>
-
-                            </div>
-
-                            <div class="skill-track">
-
-                                <div class="skill-fill"
-                                    style="--w:70%">
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- FRAMEWORKS -->
-
-                    <div class="skill-group">
-
-                        <div class="skill-group-title">
-
-                            // Frameworks &amp; Testing
-
-                        </div>
-
-                        <div class="skill-bar-item">
-
-                            <div class="skill-bar-header">
-
-                                <span class="skill-bar-name">
-                                    Spring Boot
-                                </span>
-
-                                <span class="skill-bar-pct">
-                                    88%
-                                </span>
-
-                            </div>
-
-                            <div class="skill-track">
-
-                                <div class="skill-fill"
-                                    style="--w:88%">
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="skill-bar-item">
-
-                            <div class="skill-bar-header">
-
-                                <span class="skill-bar-name">
-                                    React.js
-                                </span>
-
-                                <span class="skill-bar-pct">
-                                    72%
-                                </span>
-
-                            </div>
-
-                            <div class="skill-track">
-
-                                <div class="skill-fill"
-                                    style="--w:72%">
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="skill-bar-item">
-
-                            <div class="skill-bar-header">
-
-                                <span class="skill-bar-name">
-                                    Hibernate / JPA
-                                </span>
-
-                                <span class="skill-bar-pct">
-                                    82%
-                                </span>
-
-                            </div>
-
-                            <div class="skill-track">
-
-                                <div class="skill-fill"
-                                    style="--w:82%">
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="skill-bar-item">
-
-                            <div class="skill-bar-header">
-
-                                <span class="skill-bar-name">
-                                    Mockito / JUnit
-                                </span>
-
-                                <span class="skill-bar-pct">
-                                    75%
-                                </span>
-
-                            </div>
-
-                            <div class="skill-track">
-
-                                <div class="skill-fill"
-                                    style="--w:75%">
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- BACKEND TECHNOLOGIES -->
-
-                    <div class="skill-group">
-
-                        <div class="skill-group-title">
-
-                            // Backend Technologies
-
-                        </div>
-
-                        <div class="tech-cloud">
-
-                            <span class="tech-pill">Java 8 / 17</span>
-
-                            <span class="tech-pill">Spring Boot</span>
-
-                            <span class="tech-pill">Spring MVC</span>
-
-                            <span class="tech-pill">Spring Security</span>
-
-                            <span class="tech-pill">Spring Data JPA</span>
-
-                            <span class="tech-pill">Hibernate</span>
-
-                            <span class="tech-pill">JAX-RS</span>
-
-                            <span class="tech-pill">REST APIs</span>
-
-                            <span class="tech-pill">Microservices</span>
-
-                            <span class="tech-pill">JWT</span>
-
-                            <span class="tech-pill">Apache Kafka</span>
-
-                        </div>
-
-                    </div>
-
-                    <!-- DATABASE -->
-
-                    <div class="skill-group">
-
-                        <div class="skill-group-title">
-
-                            // Database Technologies
-
-                        </div>
-
-                        <div class="tech-cloud">
-
-                            <span class="tech-pill">MySQL</span>
-
-                            <span class="tech-pill">MySQL 8.4</span>
-
-                            <span class="tech-pill">PostgreSQL</span>
-
-                            <span class="tech-pill">MongoDB</span>
-
-                            <span class="tech-pill">Redis</span>
-
-                            <span class="tech-pill">SQL</span>
-
-                            <span class="tech-pill">Multitenancy</span>
-
-                        </div>
-
-                    </div>
-
-                    <!-- FRONTEND -->
-
-                    <div class="skill-group">
-
-                        <div class="skill-group-title">
-
-                            // Frontend Technologies
-
-                        </div>
-
-                        <div class="tech-cloud">
-
-                            <span class="tech-pill">HTML5</span>
-
-                            <span class="tech-pill">CSS3</span>
-
-                            <span class="tech-pill">JavaScript</span>
-
-                            <span class="tech-pill">React.js</span>
-
-                            <span class="tech-pill">Angular</span>
-
-                            <span class="tech-pill">Thymeleaf</span>
-
-                        </div>
-
-                    </div>
-
-                    <!-- CLOUD AND DEVOPS -->
-
-                    <div class="skill-group">
-
-                        <div class="skill-group-title">
-
-                            // Cloud &amp; DevOps
-
-                        </div>
-
-                        <div class="tech-cloud">
-
-                            <span class="tech-pill">AWS EC2</span>
-
-                            <span class="tech-pill">AWS S3</span>
-
-                            <span class="tech-pill">AWS RDS</span>
-
-                            <span class="tech-pill">Docker</span>
-
-                            <span class="tech-pill">Jenkins</span>
-
-                            <span class="tech-pill">Dokploy</span>
-
-                            <span class="tech-pill">Apache Tomcat</span>
-
-                            <span class="tech-pill">Maven</span>
-
-                        </div>
-
-                    </div>
-
-                    <!-- DEVELOPMENT TOOLS -->
-
-                    <div class="skill-group">
-
-                        <div class="skill-group-title">
-
-                            // Tools &amp; Testing
-
-                        </div>
-
-                        <div class="tech-cloud">
-
-                            <span class="tech-pill">Git</span>
-
-                            <span class="tech-pill">GitHub</span>
-
-                            <span class="tech-pill">Postman</span>
-
-                            <span class="tech-pill">Swagger</span>
-
-                            <span class="tech-pill">JUnit</span>
-
-                            <span class="tech-pill">Mockito</span>
-
-                            <span class="tech-pill">Eclipse</span>
-
-                            <span class="tech-pill">IntelliJ IDEA</span>
-
-                            <span class="tech-pill">MySQL Workbench</span>
-
-                            <span class="tech-pill">ClickUp</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ========================================
-                PROFESSIONAL EXPERIENCE
-    ========================================= -->
-
-    <section class="experience-section" id="experience">
-
-        <div class="wrap">
-
-            <div class="reveal">
-
-                <div class="section-label">
-
-                    Work History
-
-                </div>
+                <div class="section-label">About Me</div>
 
                 <h2 class="section-title">
-
-                    Professional Experience
-
+                    Crafting Code that<br>
+                    Scales &amp; Performs
                 </h2>
 
                 <div class="section-line"></div>
 
+                <p>
+                    I am a passionate <strong>Software Developer — Java</strong>
+                    currently working at <strong>WovV Technologies</strong>,
+                    contributing to enterprise backend applications,
+                    REST API development, database integration and
+                    application maintenance.
+                </p>
+
+                <p>
+                    My technical expertise includes Java, Spring Boot,
+                    Microservices, Hibernate, Spring Data JPA,
+                    MySQL, REST APIs and enterprise application architecture.
+                </p>
+
+                <p>
+                    I have hands-on experience with Controller–Service–DAO
+                    architecture, configurable business rules, multitenant
+                    databases, third-party API integration, database migration,
+                    API performance analysis and backend troubleshooting.
+                </p>
+
+                <p>
+                    Previously, I worked with <strong>HulkHire</strong>,
+                    gaining practical experience in Java backend development,
+                    Spring Boot, REST APIs and database management.
+                </p>
+
+                <p>
+                    I enjoy solving complex technical problems,
+                    learning new technologies and developing reliable,
+                    maintainable and scalable software solutions.
+                </p>
+
+                <div class="about-highlights">
+
+                    <div class="highlight-card">
+                        <i class="fa-solid fa-server"></i>
+                        <h4>Backend Development</h4>
+                        <p>Java, Spring Boot, JAX-RS, REST APIs</p>
+                    </div>
+
+                    <div class="highlight-card">
+                        <i class="fa-solid fa-cubes"></i>
+                        <h4>Microservices</h4>
+                        <p>Distributed systems and modular architecture</p>
+                    </div>
+
+                    <div class="highlight-card">
+                        <i class="fa-solid fa-database"></i>
+                        <h4>Database Engineering</h4>
+                        <p>MySQL, PostgreSQL, Redis and SQL</p>
+                    </div>
+
+                    <div class="highlight-card">
+                        <i class="fa-solid fa-cloud"></i>
+                        <h4>Cloud &amp; DevOps</h4>
+                        <p>AWS, Docker, Jenkins, Maven and Dokploy</p>
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="timeline reveal">
+            <!-- TECHNICAL SKILLS -->
 
-                <!-- CURRENT COMPANY -->
+            <div class="skills-column reveal">
 
-                <div class="timeline-item">
+                <div class="section-label">Technical Skills</div>
 
-                    <div class="timeline-date">
+                <h2 class="section-title">
+                    Expertise &amp; Proficiency
+                </h2>
 
-                        <i class="fa-solid fa-calendar"></i>
+                <div class="section-line"></div>
 
-                        Sep 2026 – Present
+                <div class="skill-group">
 
+                    <div class="skill-group-title">
+                        // Programming Languages
                     </div>
 
-                    <div class="timeline-card">
-
-                        <div class="timeline-role">
-
-                            Software Developer — Java
-
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">
+                                <i class="fab fa-java"></i> Java
+                            </span>
+                            <span class="skill-bar-pct">90%</span>
                         </div>
-
-                        <div class="timeline-company">
-
-                            <i class="fa-solid fa-building"></i>
-
-                            WovV Technologies
-
+                        <div class="skill-track">
+                            <div class="skill-fill" style="--w:90%"></div>
                         </div>
+                    </div>
 
-                        <span class="timeline-period">
-
-                            <i class="fa-solid fa-circle"
-                                style="color:var(--green);font-size:0.5rem">
-                            </i>
-
-                            Currently Working · Full-Time
-
-                        </span>
-
-                        <div class="timeline-desc">
-
-                            Working on enterprise backend applications
-                            supporting retail management, analytics,
-                            and business intelligence platforms.
-
-                            <br><br>
-
-                            • Developing and maintaining enterprise
-                            REST APIs using Java, JAX-RS, and
-                            Controller–Service–DAO architecture.
-
-                            <br><br>
-
-                            • Implementing CRUD operations, configurable
-                            business rules, authentication, request
-                            validation, and response mapping.
-
-                            <br><br>
-
-                            • Developed an IP geolocation API integrating
-                            multiple third-party providers with automatic
-                            failover, timeout handling, and response
-                            validation.
-
-                            <br><br>
-
-                            • Enhanced API response structures while
-                            maintaining backward compatibility with
-                            existing frontend applications.
-
-                            <br><br>
-
-                            • Supported MySQL 8.4 database migration,
-                            including JOIN query troubleshooting,
-                            GROUP BY compatibility and regression testing.
-
-                            <br><br>
-
-                            • Working with multitenant database architecture,
-                            tenant-specific configurations, SQL queries,
-                            and enterprise data processing.
-
-                            <br><br>
-
-                            • Investigating backend issues related to
-                            Excel file uploads, sales targets, footfall
-                            targets and voucher processing workflows.
-
-                            <br><br>
-
-                            • Performing API performance analysis,
-                            application log investigation and backend
-                            troubleshooting.
-
-                            <br><br>
-
-                            • Creating reusable Postman collections with
-                            dynamic environment variables, API request
-                            validation and response verification.
-
-                            <br><br>
-
-                            • Participating in Git-based development,
-                            code reviews, deployment validation,
-                            SIT testing and cross-functional collaboration.
-
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">SQL</span>
+                            <span class="skill-bar-pct">85%</span>
                         </div>
-
-                        <div class="timeline-tags">
-
-                            <span class="tag">Java 8</span>
-
-                            <span class="tag">JAX-RS</span>
-
-                            <span class="tag">REST APIs</span>
-
-                            <span class="tag">MySQL 8.4</span>
-
-                            <span class="tag">Hibernate</span>
-
-                            <span class="tag">Redis</span>
-
-                            <span class="tag">Apache Tomcat</span>
-
-                            <span class="tag">Maven</span>
-
-                            <span class="tag">Docker</span>
-
-                            <span class="tag">Dokploy</span>
-
-                            <span class="tag">Postman</span>
-
-                            <span class="tag">Git</span>
-
-                            <span class="tag">Multitenancy</span>
-
+                        <div class="skill-track">
+                            <div class="skill-fill" style="--w:85%"></div>
                         </div>
+                    </div>
 
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">JavaScript</span>
+                            <span class="skill-bar-pct">75%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" style="--w:75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">C / C++</span>
+                            <span class="skill-bar-pct">70%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" style="--w:70%"></div>
+                        </div>
                     </div>
 
                 </div>
 
-                <!-- GROWINGFLOWERS -->
+                <div class="skill-group">
 
-                <div class="timeline-item">
-
-                    <div class="timeline-date">
-
-                        <i class="fa-solid fa-calendar"></i>
-
-                        Jul 2025 – Dec 2025
-
+                    <div class="skill-group-title">
+                        // Frameworks &amp; Testing
                     </div>
 
-                    <div class="timeline-card">
-
-                        <div class="timeline-role">
-
-                            Java Developer
-
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">Spring Boot</span>
+                            <span class="skill-bar-pct">88%</span>
                         </div>
-
-                        <div class="timeline-company">
-
-                            <i class="fa-solid fa-building"></i>
-
-                            GrowingFlowers Software Solutions LLP
-
+                        <div class="skill-track">
+                            <div class="skill-fill" style="--w:88%"></div>
                         </div>
+                    </div>
 
-                        <span class="timeline-period">
-
-                            <i class="fa-solid fa-clock"></i>
-
-                            6 Months · Full-Time
-
-                        </span>
-
-                        <div class="timeline-desc">
-
-                            Developed and maintained backend applications
-                            using Java, Spring Boot and Microservices.
-
-                            <br><br>
-
-                            Implemented secure REST APIs using JWT
-                            authentication and role-based access control.
-
-                            <br><br>
-
-                            Worked with Hibernate, Spring Data JPA,
-                            MySQL database integration, and backend
-                            business logic.
-
-                            <br><br>
-
-                            Developed unit tests using JUnit and Mockito,
-                            documented APIs using Swagger and performed
-                            API testing using Postman.
-
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">Hibernate / JPA</span>
+                            <span class="skill-bar-pct">82%</span>
                         </div>
-
-                        <div class="timeline-tags">
-
-                            <span class="tag">Java</span>
-
-                            <span class="tag">Spring Boot</span>
-
-                            <span class="tag">Microservices</span>
-
-                            <span class="tag">REST APIs</span>
-
-                            <span class="tag">JWT</span>
-
-                            <span class="tag">MySQL</span>
-
-                            <span class="tag">Hibernate</span>
-
-                            <span class="tag">Mockito</span>
-
-                            <span class="tag">Swagger</span>
-
+                        <div class="skill-track">
+                            <div class="skill-fill" style="--w:82%"></div>
                         </div>
+                    </div>
 
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">JUnit / Mockito</span>
+                            <span class="skill-bar-pct">75%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" style="--w:75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header">
+                            <span class="skill-bar-name">React.js</span>
+                            <span class="skill-bar-pct">72%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" style="--w:72%"></div>
+                        </div>
                     </div>
 
                 </div>
 
-                <!-- HULKHIRE -->
+                <div class="skill-group">
+                    <div class="skill-group-title">// Backend Development</div>
 
-                <div class="timeline-item">
-
-                    <div class="timeline-date">
-
-                        <i class="fa-solid fa-calendar"></i>
-
-                        Jul 2025 – Aug 2025
-
+                    <div class="tech-cloud">
+                        <span class="tech-pill">Java 8 / 17</span>
+                        <span class="tech-pill">Spring Boot</span>
+                        <span class="tech-pill">Spring MVC</span>
+                        <span class="tech-pill">Spring Security</span>
+                        <span class="tech-pill">Spring Data JPA</span>
+                        <span class="tech-pill">Hibernate</span>
+                        <span class="tech-pill">JAX-RS</span>
+                        <span class="tech-pill">REST APIs</span>
+                        <span class="tech-pill">Microservices</span>
+                        <span class="tech-pill">JWT</span>
+                        <span class="tech-pill">Apache Kafka</span>
                     </div>
-
-                    <div class="timeline-card">
-
-                        <div class="timeline-role">
-
-                            Java Developer
-
-                        </div>
-
-                        <div class="timeline-company">
-
-                            <i class="fa-solid fa-building"></i>
-
-                            HulkHire
-
-                        </div>
-
-                        <span class="timeline-period">
-
-                            <i class="fa-solid fa-clock"></i>
-
-                            2 Months · Internship / Contract
-
-                        </span>
-
-                        <div class="timeline-desc">
-
-                            Developed backend services using Java and
-                            Spring Boot, implemented REST APIs,
-                            worked with MySQL database integrations,
-                            and participated in collaborative software
-                            development and Agile workflows.
-
-                        </div>
-
-                        <div class="timeline-tags">
-
-                            <span class="tag">Java</span>
-
-                            <span class="tag">Spring Boot</span>
-
-                            <span class="tag">REST APIs</span>
-
-                            <span class="tag">MySQL</span>
-
-                            <span class="tag">Git</span>
-
-                        </div>
-
-                    </div>
-
                 </div>
 
-                <!-- TXON -->
+                <div class="skill-group">
+                    <div class="skill-group-title">// Database Technologies</div>
 
-                <div class="timeline-item">
-
-                    <div class="timeline-date">
-
-                        <i class="fa-solid fa-calendar"></i>
-
-                        Feb 2023 – Mar 2023
-
+                    <div class="tech-cloud">
+                        <span class="tech-pill">MySQL</span>
+                        <span class="tech-pill">MySQL 8.4</span>
+                        <span class="tech-pill">PostgreSQL</span>
+                        <span class="tech-pill">MongoDB</span>
+                        <span class="tech-pill">Redis</span>
+                        <span class="tech-pill">Oracle</span>
+                        <span class="tech-pill">Multitenancy</span>
                     </div>
+                </div>
 
-                    <div class="timeline-card">
+                <div class="skill-group">
+                    <div class="skill-group-title">// Frontend Development</div>
 
-                        <div class="timeline-role">
-
-                            Web Development Intern
-
-                        </div>
-
-                        <div class="timeline-company">
-
-                            <i class="fa-solid fa-building"></i>
-
-                            Txon
-
-                        </div>
-
-                        <span class="timeline-period">
-
-                            <i class="fa-solid fa-clock"></i>
-
-                            2 Months · Internship
-
-                        </span>
-
-                        <div class="timeline-desc">
-
-                            Developed responsive web applications
-                            using HTML, CSS and JavaScript.
-                            Gained practical experience in frontend
-                            development, responsive design,
-                            and collaborative development workflows.
-
-                        </div>
-
-                        <div class="timeline-tags">
-
-                            <span class="tag">HTML</span>
-
-                            <span class="tag">CSS</span>
-
-                            <span class="tag">JavaScript</span>
-
-                            <span class="tag">Git</span>
-
-                        </div>
-
+                    <div class="tech-cloud">
+                        <span class="tech-pill">HTML5</span>
+                        <span class="tech-pill">CSS3</span>
+                        <span class="tech-pill">JavaScript</span>
+                        <span class="tech-pill">React.js</span>
+                        <span class="tech-pill">Angular</span>
+                        <span class="tech-pill">Thymeleaf</span>
                     </div>
+                </div>
 
+                <div class="skill-group">
+                    <div class="skill-group-title">// Cloud &amp; DevOps</div>
+
+                    <div class="tech-cloud">
+                        <span class="tech-pill">AWS EC2</span>
+                        <span class="tech-pill">AWS S3</span>
+                        <span class="tech-pill">AWS RDS</span>
+                        <span class="tech-pill">Docker</span>
+                        <span class="tech-pill">Jenkins</span>
+                        <span class="tech-pill">Dokploy</span>
+                        <span class="tech-pill">Apache Tomcat</span>
+                        <span class="tech-pill">Maven</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title">// Development Tools</div>
+
+                    <div class="tech-cloud">
+                        <span class="tech-pill">Git</span>
+                        <span class="tech-pill">GitHub</span>
+                        <span class="tech-pill">Postman</span>
+                        <span class="tech-pill">Swagger</span>
+                        <span class="tech-pill">JUnit</span>
+                        <span class="tech-pill">Mockito</span>
+                        <span class="tech-pill">Eclipse</span>
+                        <span class="tech-pill">MySQL Workbench</span>
+                        <span class="tech-pill">ClickUp</span>
+                    </div>
                 </div>
 
             </div>
 
         </div>
+    </div>
+</section>
 
-    </section>
+<!-- PROFESSIONAL EXPERIENCE -->
 
-    <!-- ========================================
-                    PROJECTS SECTION
-    ========================================= -->
+<section id="experience" class="experience-section">
+    <div class="wrap">
 
-    <section class="projects-section" id="projects">
+        <div class="section-heading reveal">
+            <div class="section-label">Work History</div>
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="section-line"></div>
+        </div>
 
-        <div class="wrap">
+        <div class="timeline">
 
-            <div class="reveal" style="text-align:center">
+            <!-- WOVV TECHNOLOGIES -->
 
-                <div class="section-label">
+            <div class="timeline-item reveal">
 
-                    Portfolio
-
+                <div class="timeline-date">
+                    <i class="fa-solid fa-calendar"></i>
+                    Sep 2026 – Present
                 </div>
 
-                <h2 class="section-title">
+                <div class="timeline-card">
 
-                    Featured Projects
+                    <div class="timeline-role">
+                        Software Developer — Java
+                    </div>
 
-                </h2>
+                    <div class="timeline-company">
+                        <i class="fa-solid fa-building"></i>
+                        WovV Technologies
+                    </div>
 
-                <div class="section-line"
-                    style="margin:0 auto 3rem">
-                </div>
+                    <span class="timeline-period current-period">
+                        <i class="fa-solid fa-circle" style="font-size:8px"></i>
+                        Currently Working · Full-Time
+                    </span>
 
-            </div>
+                    <div class="timeline-desc">
 
-            <div class="projects-grid">
+                        Working on enterprise Java backend applications
+                        supporting retail, analytics and business
+                        intelligence platforms.
 
-                <!-- PROJECT 1 -->
+                        <ul>
 
-                <div class="project-card reveal">
+                            <li>
+                                Develop and maintain enterprise REST APIs
+                                using Java, JAX-RS and
+                                Controller–Service–DAO architecture.
+                            </li>
 
-                    <div class="project-top">
+                            <li>
+                                Implement CRUD operations, configurable
+                                business rules, request validation,
+                                authentication and response mapping.
+                            </li>
 
-                        <div class="project-icon">
+                            <li>
+                                Developed IP geolocation services with
+                                multiple third-party providers, automatic
+                                failover, timeout handling and response
+                                validation.
+                            </li>
 
-                            <i class="fa-solid fa-file-contract"></i>
+                            <li>
+                                Enhanced API response structures while
+                                maintaining backward compatibility with
+                                existing frontend applications.
+                            </li>
 
-                        </div>
+                            <li>
+                                Supported MySQL 8.4 database migration
+                                through SQL compatibility testing,
+                                JOIN troubleshooting and GROUP BY validation.
+                            </li>
 
-                        <div class="project-links">
+                            <li>
+                                Work with multitenant database architecture,
+                                tenant-specific configurations and
+                                enterprise data processing.
+                            </li>
 
-                            <a href="https://github.com/Abhishekb2002"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="proj-link"
-                                aria-label="View GitHub">
+                            <li>
+                                Investigate backend issues related to
+                                Excel file uploads, sales targets,
+                                footfall targets and voucher processing.
+                            </li>
 
-                                <i class="fab fa-github"></i>
+                            <li>
+                                Perform API performance analysis,
+                                application log investigation,
+                                SQL troubleshooting and regression testing.
+                            </li>
 
-                            </a>
+                            <li>
+                                Create reusable Postman collections with
+                                dynamic environment variables, request
+                                validation and response verification.
+                            </li>
 
-                        </div>
+                            <li>
+                                Participate in Git-based development,
+                                deployment validation, SIT testing and
+                                cross-functional collaboration with
+                                frontend, QA and database teams.
+                            </li>
+
+                        </ul>
 
                     </div>
 
-                    <div class="project-title">
-
-                        Smart Contract Management
-
-                    </div>
-
-                    <div class="project-desc">
-
-                        Full-stack contract management system with
-                        CRUD operations, JWT authentication,
-                        role-based access control, and Spring Boot
-                        REST APIs.
-
-                    </div>
-
-                    <div class="project-stack">
-
-                        <span class="stack-tag">Spring Boot</span>
-
-                        <span class="stack-tag">Thymeleaf</span>
-
-                        <span class="stack-tag">Hibernate</span>
-
-                        <span class="stack-tag">MySQL</span>
-
-                        <span class="stack-tag">JWT</span>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT 2 -->
-
-                <div class="project-card reveal">
-
-                    <div class="project-top">
-
-                        <div class="project-icon">
-
-                            <i class="fa-solid fa-brain"></i>
-
-                        </div>
-
-                        <div class="project-links">
-
-                            <a href="https://github.com/Abhishekb2002"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="proj-link"
-                                aria-label="View GitHub">
-
-                                <i class="fab fa-github"></i>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="project-title">
-
-                        Image Generation Using GAN
-
-                    </div>
-
-                    <div class="project-desc">
-
-                        Machine learning application for realistic
-                        image generation using Generative Adversarial
-                        Networks with an interactive React.js frontend.
-
-                    </div>
-
-                    <div class="project-stack">
-
-                        <span class="stack-tag">Python</span>
-
-                        <span class="stack-tag">Machine Learning</span>
-
-                        <span class="stack-tag">React.js</span>
-
-                        <span class="stack-tag">GAN</span>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT 3 -->
-
-                <div class="project-card reveal">
-
-                    <div class="project-top">
-
-                        <div class="project-icon">
-
-                            <i class="fa-solid fa-user-graduate"></i>
-
-                        </div>
-
-                        <div class="project-links">
-
-                            <a href="https://github.com/Abhishekb2002"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="proj-link"
-                                aria-label="View GitHub">
-
-                                <i class="fab fa-github"></i>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="project-title">
-
-                        Student Management System
-
-                    </div>
-
-                    <div class="project-desc">
-
-                        Full-stack application for managing student
-                        records, academic information and courses
-                        using Spring Boot REST APIs, React.js
-                        and MySQL.
-
-                    </div>
-
-                    <div class="project-stack">
-
-                        <span class="stack-tag">Spring Boot</span>
-
-                        <span class="stack-tag">React.js</span>
-
-                        <span class="stack-tag">Hibernate</span>
-
-                        <span class="stack-tag">MySQL</span>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT 4 -->
-
-                <div class="project-card reveal">
-
-                    <div class="project-top">
-
-                        <div class="project-icon">
-
-                            <i class="fa-solid fa-hospital"></i>
-
-                        </div>
-
-                        <div class="project-links">
-
-                            <a href="https://github.com/Abhishekb2002"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="proj-link"
-                                aria-label="View GitHub">
-
-                                <i class="fab fa-github"></i>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="project-title">
-
-                        Hospital Management System
-
-                    </div>
-
-                    <div class="project-desc">
-
-                        Hospital management application supporting
-                        patient records, doctor management,
-                        appointment scheduling and secure
-                        database integration.
-
-                    </div>
-
-                    <div class="project-stack">
-
-                        <span class="stack-tag">Spring Boot</span>
-
-                        <span class="stack-tag">React.js</span>
-
-                        <span class="stack-tag">MySQL</span>
-
-                        <span class="stack-tag">Hibernate</span>
-
-                        <span class="stack-tag">JWT</span>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT 5 -->
-
-                <div class="project-card reveal">
-
-                    <div class="project-top">
-
-                        <div class="project-icon">
-
-                            <i class="fa-solid fa-briefcase"></i>
-
-                        </div>
-
-                        <div class="project-links">
-
-                            <a href="https://github.com/Abhishekb2002"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="proj-link"
-                                aria-label="View GitHub">
-
-                                <i class="fab fa-github"></i>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="project-title">
-
-                        Job Portal Application
-
-                    </div>
-
-                    <div class="project-desc">
-
-                        Full-stack job portal application with
-                        employer and job seeker functionality,
-                        job posting, application management
-                        and secure REST API integration.
-
-                    </div>
-
-                    <div class="project-stack">
-
-                        <span class="stack-tag">Spring Boot</span>
-
-                        <span class="stack-tag">React.js</span>
-
-                        <span class="stack-tag">MySQL</span>
-
-                        <span class="stack-tag">REST APIs</span>
-
-                        <span class="stack-tag">JWT</span>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT 6 -->
-
-                <div class="project-card reveal">
-
-                    <div class="project-top">
-
-                        <div class="project-icon">
-
-                            <i class="fa-solid fa-address-card"></i>
-
-                        </div>
-
-                        <div class="project-links">
-
-                            <a href="https://github.com/Abhishekb2002/abhishekbhosale-portfolio-website"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="proj-link"
-                                aria-label="Portfolio source code">
-
-                                <i class="fab fa-github"></i>
-
-                            </a>
-
-                            <a href="https://abhishekb2002.github.io/abhishekbhosale-portfolio-website/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="proj-link"
-                                aria-label="Live portfolio">
-
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="project-title">
-
-                        Portfolio Website
-
-                    </div>
-
-                    <div class="project-desc">
-
-                        Responsive professional portfolio website
-                        featuring animated particles, custom cursor,
-                        dynamic typing animation, scroll reveal effects
-                        and a modern dark theme.
-
-                    </div>
-
-                    <div class="project-stack">
-
-                        <span class="stack-tag">HTML5</span>
-
-                        <span class="stack-tag">CSS3</span>
-
-                        <span class="stack-tag">JavaScript</span>
-
-                        <span class="stack-tag">Canvas API</span>
-
+                    <div class="timeline-tags">
+                        <span class="tag">Java 8</span>
+                        <span class="tag">JAX-RS</span>
+                        <span class="tag">REST APIs</span>
+                        <span class="tag">MySQL 8.4</span>
+                        <span class="tag">Hibernate</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">Apache Tomcat</span>
+                        <span class="tag">Maven</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Dokploy</span>
+                        <span class="tag">Postman</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">Multitenancy</span>
                     </div>
 
                 </div>
 
             </div>
 
-            <div class="projects-cta">
+            <!-- HULKHIRE -->
 
-                <a href="https://github.com/Abhishekb2002"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-ghost">
+            <div class="timeline-item reveal">
 
-                    <i class="fab fa-github"></i>
+                <div class="timeline-date">
+                    <i class="fa-solid fa-calendar"></i>
+                    Jul 2025 – Aug 2025
+                </div>
 
-                    View All Projects on GitHub
+                <div class="timeline-card">
 
-                </a>
+                    <div class="timeline-role">Java Developer</div>
 
+                    <div class="timeline-company">
+                        <i class="fa-solid fa-building"></i>
+                        HulkHire
+                    </div>
+
+                    <span class="timeline-period">
+                        <i class="fa-solid fa-clock"></i>
+                        2 Months · Internship / Contract
+                    </span>
+
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>
+                                Developed backend services using Java
+                                and Spring Boot.
+                            </li>
+                            <li>
+                                Implemented and consumed REST APIs.
+                            </li>
+                            <li>
+                                Worked with MySQL database integration
+                                and backend business logic.
+                            </li>
+                            <li>
+                                Participated in code reviews and
+                                Agile development workflows.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">REST APIs</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Git</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TXON -->
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-date">
+                    <i class="fa-solid fa-calendar"></i>
+                    Feb 2023 – Mar 2023
+                </div>
+
+                <div class="timeline-card">
+
+                    <div class="timeline-role">
+                        Web Development Intern
+                    </div>
+
+                    <div class="timeline-company">
+                        <i class="fa-solid fa-building"></i>
+                        Txon
+                    </div>
+
+                    <span class="timeline-period">
+                        <i class="fa-solid fa-clock"></i>
+                        2 Months · Internship
+                    </span>
+
+                    <div class="timeline-desc">
+                        Developed responsive frontend components
+                        using HTML, CSS and JavaScript. Gained
+                        practical experience in frontend development,
+                        responsive design and collaborative
+                        software development.
+                    </div>
+
+                    <div class="timeline-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Git</span>
+                    </div>
+
+                </div>
             </div>
 
         </div>
+    </div>
+</section>
 
-    </section>
+<!-- PROJECTS -->
 
-    <!-- ========================================
-                    EDUCATION SECTION
-    ========================================= -->
+<section class="projects-section" id="projects">
+    <div class="wrap">
 
-    <section class="education-section" id="education">
-
-        <div class="wrap">
-
-            <div class="reveal" style="text-align:center">
-
-                <div class="section-label">
-
-                    Academic
-
-                </div>
-
-                <h2 class="section-title">
-
-                    Education
-
-                </h2>
-
-                <div class="section-line"
-                    style="margin:0 auto 3rem">
-                </div>
-
-            </div>
-
-            <div class="edu-grid">
-
-                <div class="edu-card reveal">
-
-                    <div class="edu-icon">
-
-                        <i class="fa-solid fa-graduation-cap"></i>
-
-                    </div>
-
-                    <div class="edu-degree">
-
-                        Bachelor of Engineering — Computer Engineering
-
-                    </div>
-
-                    <div class="edu-school">
-
-                        Smt. Kashibai Navale College of Engineering, Pune
-
-                    </div>
-
-                    <div class="edu-year">
-
-                        <i class="fa-solid fa-calendar-days"></i>
-
-                        2021 – 2024
-
-                    </div>
-
-                    <p class="edu-result">
-
-                        Savitribai Phule Pune University
-
-                    </p>
-
-                    <p class="edu-result">
-
-                        75% — First Class with Distinction
-
-                    </p>
-
-                </div>
-
-                <div class="edu-card reveal">
-
-                    <div class="edu-icon">
-
-                        <i class="fa-solid fa-school"></i>
-
-                    </div>
-
-                    <div class="edu-degree">
-
-                        HSC — Higher Secondary Education
-
-                    </div>
-
-                    <div class="edu-school">
-
-                        Dada Patil College, Karjat
-
-                    </div>
-
-                    <div class="edu-year">
-
-                        <i class="fa-solid fa-calendar-days"></i>
-
-                        2019 – 2020
-
-                    </div>
-
-                </div>
-
-                <div class="edu-card reveal">
-
-                    <div class="edu-icon">
-
-                        <i class="fa-solid fa-book-open"></i>
-
-                    </div>
-
-                    <div class="edu-degree">
-
-                        SSC — Secondary School Education
-
-                    </div>
-
-                    <div class="edu-school">
-
-                        D M M V, Nimgaon
-
-                    </div>
-
-                    <div class="edu-year">
-
-                        <i class="fa-solid fa-calendar-days"></i>
-
-                        2017 – 2018
-
-                    </div>
-
-                    <p class="edu-result">
-
-                        79.2%
-
-                    </p>
-
-                </div>
-
-            </div>
-
+        <div class="section-heading reveal">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="section-line"></div>
         </div>
 
-    </section>
+        <div class="projects-grid">
 
-    <!-- ========================================
-                    RESUME SECTION
-    ========================================= -->
+            <!-- PROJECT 1 -->
 
-    <section class="resume-section" id="resume">
+            <article class="project-card reveal">
 
-        <div class="wrap">
+                <div class="project-top">
 
-            <div class="reveal" style="text-align:center">
-
-                <div class="section-label">
-
-                    Download
-
-                </div>
-
-                <h2 class="section-title">
-
-                    My Resume
-
-                </h2>
-
-                <div class="section-line"
-                    style="margin:0 auto 3rem">
-                </div>
-
-            </div>
-
-            <div class="resume-box reveal">
-
-                <div class="resume-preview">
-
-                    <div class="resume-icon">
-
-                        <i class="fa-solid fa-file-pdf"></i>
-
+                    <div class="project-icon">
+                        <i class="fa-solid fa-file-contract"></i>
                     </div>
 
-                    <h3>
-
-                        Abhishek Bhosale — Resume
-
-                    </h3>
-
-                    <p>
-
-                        Software Developer · Java · Spring Boot ·
-                        Microservices · REST APIs · Backend Development
-
-                    </p>
-
-                    <div class="resume-meta">
-
-                        <div class="resume-meta-item">
-
-                            <i class="fa-solid fa-file"></i>
-
-                            PDF Format
-
-                        </div>
-
-                        <div class="resume-meta-item">
-
-                            <i class="fab fa-java"></i>
-
-                            Java Developer
-
-                        </div>
-
-                    </div>
-
-                    <div class="resume-btns">
-
-                        <a href="https://drive.google.com/uc?export=download&amp;id=1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-download">
-
-                            <i class="fa-solid fa-file-arrow-down"></i>
-
-                            Download Resume
-
-                        </a>
-
-                        <a href="https://drive.google.com/file/d/1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx/view?usp=sharing"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-view">
-
-                            <i class="fa-solid fa-eye"></i>
-
-                            View Resume
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ========================================
-                    CONTACT SECTION
-    ========================================= -->
-
-    <section class="contact-section" id="contact">
-
-        <div class="wrap">
-
-            <div class="reveal" style="text-align:center">
-
-                <div class="section-label">
-
-                    Get In Touch
-
-                </div>
-
-                <h2 class="section-title">
-
-                    Let's Connect
-
-                </h2>
-
-                <div class="section-line"
-                    style="margin:0 auto 3rem">
-                </div>
-
-            </div>
-
-            <div class="contact-grid">
-
-                <div class="contact-text reveal">
-
-                    <p>
-
-                        Interested in discussing software development,
-                        Java technologies, backend engineering,
-                        professional opportunities, or innovative
-                        software solutions?
-
-                        Feel free to connect with me.
-
-                    </p>
-
-                    <div class="contact-items">
-
-                        <div class="contact-item">
-
-                            <div class="ci-icon">
-
-                                <i class="fa-solid fa-envelope"></i>
-
-                            </div>
-
-                            <div class="ci-text">
-
-                                <small>Email</small>
-
-                                <a href="mailto:bhosaleabhishek2002@gmail.com">
-
-                                    bhosaleabhishek2002@gmail.com
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                        <div class="contact-item">
-
-                            <div class="ci-icon">
-
-                                <i class="fa-solid fa-phone"></i>
-
-                            </div>
-
-                            <div class="ci-text">
-
-                                <small>Phone</small>
-
-                                <a href="tel:+918010018653">
-
-                                    +91-8010018653
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                        <div class="contact-item">
-
-                            <div class="ci-icon">
-
-                                <i class="fa-solid fa-location-dot"></i>
-
-                            </div>
-
-                            <div class="ci-text">
-
-                                <small>Location</small>
-
-                                <span>
-
-                                    Pune, Maharashtra, India
-
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="contact-socials">
-
-                        <a href="https://github.com/Abhishekb2002"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="social-icon"
-                            aria-label="GitHub">
-
+                    <div class="project-links">
+                        <a class="proj-link" href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
                             <i class="fab fa-github"></i>
+                        </a>
+                    </div>
 
+                </div>
+
+                <h3 class="project-title">
+                    Smart Contract Management
+                </h3>
+
+                <p class="project-desc">
+                    Full-stack contract management system featuring
+                    CRUD operations, JWT authentication, role-based
+                    access control and Spring Boot REST APIs.
+                </p>
+
+                <div class="project-stack">
+                    <span class="stack-tag">Spring Boot</span>
+                    <span class="stack-tag">Thymeleaf</span>
+                    <span class="stack-tag">Hibernate</span>
+                    <span class="stack-tag">MySQL</span>
+                    <span class="stack-tag">JWT</span>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 2 -->
+
+            <article class="project-card reveal">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <a class="proj-link" href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                </div>
+
+                <h3 class="project-title">
+                    Image Generation Using GAN
+                </h3>
+
+                <p class="project-desc">
+                    Machine learning application for realistic
+                    image generation using Generative Adversarial
+                    Networks with an interactive React.js frontend.
+                </p>
+
+                <div class="project-stack">
+                    <span class="stack-tag">Python</span>
+                    <span class="stack-tag">Machine Learning</span>
+                    <span class="stack-tag">React.js</span>
+                    <span class="stack-tag">GAN</span>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 3 -->
+
+            <article class="project-card reveal">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+
+                    <a class="proj-link" href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                </div>
+
+                <h3 class="project-title">
+                    Student Management System
+                </h3>
+
+                <p class="project-desc">
+                    Full-stack application for managing student
+                    records, courses and academic information
+                    using Spring Boot REST APIs and React.js.
+                </p>
+
+                <div class="project-stack">
+                    <span class="stack-tag">Spring Boot</span>
+                    <span class="stack-tag">React.js</span>
+                    <span class="stack-tag">Hibernate</span>
+                    <span class="stack-tag">MySQL</span>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 4 -->
+
+            <article class="project-card reveal">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+
+                    <a class="proj-link" href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                </div>
+
+                <h3 class="project-title">
+                    Hospital Management System
+                </h3>
+
+                <p class="project-desc">
+                    Hospital management platform supporting
+                    patient records, doctor scheduling,
+                    appointment booking, billing and secure
+                    role-based access.
+                </p>
+
+                <div class="project-stack">
+                    <span class="stack-tag">Spring Boot</span>
+                    <span class="stack-tag">React.js</span>
+                    <span class="stack-tag">MySQL</span>
+                    <span class="stack-tag">Hibernate</span>
+                    <span class="stack-tag">JWT</span>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 5 -->
+
+            <article class="project-card reveal">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+
+                    <a class="proj-link" href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                </div>
+
+                <h3 class="project-title">
+                    Job Portal Application
+                </h3>
+
+                <p class="project-desc">
+                    Full-stack job portal featuring employer
+                    and job seeker dashboards, job posting,
+                    application management, search filters
+                    and resume upload.
+                </p>
+
+                <div class="project-stack">
+                    <span class="stack-tag">Spring Boot</span>
+                    <span class="stack-tag">React.js</span>
+                    <span class="stack-tag">MySQL</span>
+                    <span class="stack-tag">REST APIs</span>
+                    <span class="stack-tag">JWT</span>
+                </div>
+
+            </article>
+
+            <!-- PROJECT 6 -->
+
+            <article class="project-card reveal">
+
+                <div class="project-top">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+
+                    <div class="project-links">
+
+                        <a class="proj-link" href="https://github.com/Abhishekb2002/abhishekbhosale-portfolio-website" target="_blank" rel="noopener noreferrer" aria-label="Source code">
+                            <i class="fab fa-github"></i>
                         </a>
 
-                        <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="social-icon"
-                            aria-label="LinkedIn">
-
-                            <i class="fab fa-linkedin-in"></i>
-
-                        </a>
-
-                        <a href="mailto:bhosaleabhishek2002@gmail.com"
-                            class="social-icon"
-                            aria-label="Email">
-
-                            <i class="fa-solid fa-envelope"></i>
-
+                        <a class="proj-link" href="https://abhishekb2002.github.io/abhishekbhosale-portfolio-website/" target="_blank" rel="noopener noreferrer" aria-label="Live portfolio">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
 
                     </div>
 
                 </div>
 
-                <!-- CONTACT FORM -->
+                <h3 class="project-title">
+                    Portfolio Website
+                </h3>
 
-                <form class="contact-form reveal" id="contactForm">
+                <p class="project-desc">
+                    Responsive professional portfolio featuring
+                    animated particles, dynamic typing effects,
+                    custom cursor, scroll reveal animations
+                    and a modern dark theme.
+                </p>
 
-                    <h3>
+                <div class="project-stack">
+                    <span class="stack-tag">HTML5</span>
+                    <span class="stack-tag">CSS3</span>
+                    <span class="stack-tag">JavaScript</span>
+                    <span class="stack-tag">Canvas API</span>
+                </div>
 
-                        <i class="fa-solid fa-message"
-                            style="color:var(--primary)">
-                        </i>
+            </article>
 
-                        Send a Message
+        </div>
 
-                    </h3>
+        <div class="projects-cta">
+            <a href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                <i class="fab fa-github"></i>
+                View All Projects on GitHub
+            </a>
+        </div>
 
-                    <div class="form-group">
+    </div>
+</section>
 
-                        <label for="name">
+<!-- EDUCATION -->
 
-                            Your Name
+<section class="education-section" id="education">
+    <div class="wrap">
 
-                        </label>
+        <div class="section-heading reveal">
+            <div class="section-label">Academic</div>
+            <h2 class="section-title">Education</h2>
+            <div class="section-line"></div>
+        </div>
 
-                        <input type="text"
-                            id="name"
-                            name="name"
-                            placeholder="John Doe"
-                            required>
+        <div class="edu-grid">
 
-                    </div>
+            <div class="edu-card reveal">
 
-                    <div class="form-group">
+                <div class="edu-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
 
-                        <label for="email">
+                <h3 class="edu-degree">
+                    Bachelor of Engineering — Computer Engineering
+                </h3>
 
-                            Email Address
+                <div class="edu-school">
+                    Smt. Kashibai Navale College of Engineering, Pune
+                </div>
 
-                        </label>
+                <div class="edu-year">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    2021 – 2024
+                </div>
 
-                        <input type="email"
-                            id="email"
-                            name="email"
-                            placeholder="john@example.com"
-                            required>
+                <div class="edu-school">
+                    Savitribai Phule Pune University
+                </div>
 
-                    </div>
+                <div class="edu-result">
+                    75% — First Class with Distinction
+                </div>
 
-                    <div class="form-group">
+            </div>
 
-                        <label for="subject">
+            <div class="edu-card reveal">
 
-                            Subject
+                <div class="edu-icon">
+                    <i class="fa-solid fa-school"></i>
+                </div>
 
-                        </label>
+                <h3 class="edu-degree">
+                    HSC — Higher Secondary Education
+                </h3>
 
-                        <input type="text"
-                            id="subject"
-                            name="subject"
-                            placeholder="Job Opportunity / Collaboration"
-                            required>
+                <div class="edu-school">
+                    Dada Patil College, Karjat
+                </div>
 
-                    </div>
+                <div class="edu-year">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    2019 – 2020
+                </div>
 
-                    <div class="form-group">
+            </div>
 
-                        <label for="message">
+            <div class="edu-card reveal">
 
-                            Message
+                <div class="edu-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
 
-                        </label>
+                <h3 class="edu-degree">
+                    SSC — Secondary School Education
+                </h3>
 
-                        <textarea id="message"
-                            name="message"
-                            placeholder="Hi Abhishek, I'd like to discuss..."
-                            required></textarea>
+                <div class="edu-school">
+                    D M M V, Nimgaon
+                </div>
 
-                    </div>
+                <div class="edu-year">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    2017 – 2018
+                </div>
 
-                    <button type="submit" class="btn-send">
-
-                        <i class="fa-solid fa-paper-plane"></i>
-
-                        Send Message
-
-                    </button>
-
-                    <p id="formStatus"
-                        role="status"
-                        style="font-size:0.8rem;margin-top:12px">
-
-                        Opens your email application with a prefilled message.
-
-                    </p>
-
-                </form>
+                <div class="edu-result">79.2%</div>
 
             </div>
 
         </div>
+    </div>
+</section>
 
-    </section>
+<!-- RESUME -->
 
-    <!-- ========================================
-                        FOOTER
-    ========================================= -->
+<section class="resume-section" id="resume">
+    <div class="wrap">
 
-    <footer>
+        <div class="section-heading reveal">
+            <div class="section-label">Download</div>
+            <h2 class="section-title">My Resume</h2>
+            <div class="section-line"></div>
+        </div>
 
-        <div class="wrap">
+        <div class="resume-box reveal">
 
-            <div class="footer-inner">
+            <div class="resume-preview">
 
-                <p>
+                <div class="resume-icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
 
-                    &copy; <span id="year">2026</span>
-
-                    <strong style="color:#fff">
-
-                        Abhishek Bhosale
-
-                    </strong>
-
-                    · Software Developer — Java
-
-                </p>
+                <h3>Abhishek Bhosale — Resume</h3>
 
                 <p>
-
-                    Built with ❤️ ·
-
-                    <a href="https://github.com/Abhishekb2002"
-                        target="_blank"
-                        rel="noopener noreferrer">
-
-                        GitHub
-
-                    </a>
-
-                    ·
-
-                    <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/"
-                        target="_blank"
-                        rel="noopener noreferrer">
-
-                        LinkedIn
-
-                    </a>
-
+                    Software Developer · Java · Spring Boot ·
+                    Microservices · REST APIs · Backend Development
                 </p>
+
+                <div class="resume-meta">
+
+                    <span>
+                        <i class="fa-solid fa-file"></i>
+                        PDF Format
+                    </span>
+
+                    <span>
+                        <i class="fab fa-java"></i>
+                        Java Developer
+                    </span>
+
+                </div>
+
+                <div class="resume-btns">
+
+                    <a href="https://drive.google.com/uc?export=download&amp;id=1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx" target="_blank" rel="noopener noreferrer" class="btn-download">
+                        <i class="fa-solid fa-download"></i>
+                        Download Resume
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx/view" target="_blank" rel="noopener noreferrer" class="btn-view">
+                        <i class="fa-solid fa-eye"></i>
+                        View Resume
+                    </a>
+
+                </div>
 
             </div>
 
         </div>
+    </div>
+</section>
 
-    </footer>
+<!-- CONTACT -->
 
-    <!-- ========================================
-                    JAVASCRIPT
-    ========================================= -->
+<section class="contact-section" id="contact">
+    <div class="wrap">
 
-    <script>
+        <div class="section-heading reveal">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="section-line"></div>
+        </div>
 
-        "use strict";
+        <div class="contact-grid">
 
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
+            <div class="contact-text reveal">
 
-        /* ====================================
-                COPYRIGHT YEAR
-        ===================================== */
+                <p>
+                    Interested in discussing software development,
+                    Java technologies, backend engineering,
+                    professional opportunities or innovative
+                    software solutions? Feel free to connect with me.
+                </p>
 
-        const yearElement = document.getElementById("year");
+                <div class="contact-items">
 
-        if (yearElement) {
+                    <div class="contact-item">
 
-            yearElement.textContent =
-                new Date().getFullYear();
+                        <div class="ci-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
 
+                        <div class="ci-text">
+                            <small>Email</small>
+                            <a href="mailto:bhosaleabhishek2002@gmail.com">
+                                bhosaleabhishek2002@gmail.com
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-item">
+
+                        <div class="ci-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div class="ci-text">
+                            <small>Phone</small>
+                            <a href="tel:+918010018653">
+                                +91-8010018653
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-item">
+
+                        <div class="ci-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ci-text">
+                            <small>Location</small>
+                            Pune, Maharashtra, India
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-socials">
+
+                    <a href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="mailto:bhosaleabhishek2002@gmail.com" class="social-icon" aria-label="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <form class="contact-form reveal" id="contactForm">
+
+                <h3>
+                    <i class="fa-solid fa-message" style="color:var(--primary)"></i>
+                    Send a Message
+                </h3>
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="Job Opportunity / Collaboration" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Hi Abhishek, I'd like to discuss..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-send">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Send Message
+                </button>
+
+                <p id="formStatus" role="status">
+                    Opens your email application with a prefilled message.
+                </p>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="wrap">
+        <div class="footer-inner">
+
+            <p>
+                &copy; <span id="year">2026</span>
+                <strong style="color:white">Abhishek Bhosale</strong>
+                · Software Developer — Java
+            </p>
+
+            <p>
+                Built with ❤️ ·
+                <a href="https://github.com/Abhishekb2002" target="_blank" rel="noopener noreferrer">GitHub</a>
+                ·
+                <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+
+        </div>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+"use strict";
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* COPYRIGHT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* EXPERIENCE COUNTER */
+
+function calculateExperience() {
+
+    const joiningYear = 2026;
+    const joiningMonth = 8;
+
+    const today = new Date();
+
+    const months = Math.max(
+        0,
+        (today.getFullYear() - joiningYear) * 12
+        + today.getMonth() - joiningMonth + 1
+    );
+
+    document.getElementById("exp").textContent = months;
+}
+
+calculateExperience();
+
+/* MOBILE NAVIGATION */
+
+const menu = document.getElementById("menu");
+const navlinks = document.getElementById("navlinks");
+
+function closeMenu() {
+
+    navlinks.classList.remove("open");
+
+    menu.setAttribute("aria-expanded", "false");
+
+    menu.innerHTML = '<i class="fa-solid fa-bars"></i>';
+}
+
+menu.addEventListener("click", function() {
+
+    const open = navlinks.classList.toggle("open");
+
+    menu.setAttribute("aria-expanded", String(open));
+
+    menu.innerHTML = open
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+});
+
+navlinks.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("click", function(event) {
+
+    if (!menu.contains(event.target)
+        && !navlinks.contains(event.target)) {
+        closeMenu();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 768) {
+        closeMenu();
+    }
+});
+
+/* NAVBAR SCROLL */
+
+const navbar = document.getElementById("navbar");
+
+function updateNavbar() {
+
+    navbar.classList.toggle(
+        "scrolled",
+        window.scrollY > 40
+    );
+
+    let current = "";
+
+    document.querySelectorAll("section[id]").forEach(function(section) {
+
+        if (window.scrollY >= section.offsetTop - 150) {
+            current = section.id;
+        }
+    });
+
+    navlinks.querySelectorAll('a[href^="#"]').forEach(function(link) {
+
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + current
+        );
+    });
+}
+
+window.addEventListener("scroll", updateNavbar, {
+    passive: true
+});
+
+updateNavbar();
+
+/* SCROLL REVEAL AND SKILL BARS */
+
+if (!reducedMotion && "IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                if (entry.target.classList.contains("skill-fill")) {
+                    entry.target.classList.add("animated");
+                } else {
+                    entry.target.classList.add("visible");
+                }
+
+                observer.unobserve(entry.target);
+            }
+        });
+
+    }, {
+        threshold: 0.05
+    });
+
+    document.documentElement.classList.add("motion");
+
+    document.querySelectorAll(".reveal, .skill-fill").forEach(function(element) {
+        observer.observe(element);
+    });
+}
+
+/* TYPING ANIMATION */
+
+const roles = [
+    "Java Developer",
+    "Software Developer",
+    "Backend Developer",
+    "Spring Boot Developer",
+    "Microservices Developer",
+    "REST API Developer"
+];
+
+const typedRole = document.getElementById("typed-role");
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeRole() {
+
+    const currentRole = roles[roleIndex];
+
+    charIndex += deleting ? -1 : 1;
+
+    typedRole.textContent =
+        currentRole.substring(0, charIndex);
+
+    let speed = deleting ? 45 : 90;
+
+    if (!deleting && charIndex === currentRole.length) {
+
+        deleting = true;
+        speed = 1800;
+
+    } else if (deleting && charIndex === 0) {
+
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 300;
+    }
+
+    setTimeout(typeRole, speed);
+}
+
+if (!reducedMotion) {
+    typeRole();
+}
+
+/* CUSTOM CURSOR */
+
+const cursor = document.getElementById("cursor");
+const cursorRing = document.getElementById("cursorRing");
+
+if (window.matchMedia("(pointer:fine)").matches && !reducedMotion) {
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let ringX = 0;
+    let ringY = 0;
+    let initialized = false;
+
+    document.addEventListener("mousemove", function(event) {
+
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
+        if (!initialized) {
+            ringX = mouseX;
+            ringY = mouseY;
+            initialized = true;
         }
 
-        /* ====================================
-                EXPERIENCE CALCULATOR
-        ===================================== */
+        cursor.style.opacity = "1";
+        cursorRing.style.opacity = "1";
 
-        function calculateExperience() {
+        cursor.style.left = mouseX + "px";
+        cursor.style.top = mouseY + "px";
+    });
 
-            const previousExperienceMonths = 6;
+    function animateCursor() {
 
-            const joiningYear = 2026;
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
 
-            const joiningMonth = 8;
+        cursorRing.style.left = ringX + "px";
+        cursorRing.style.top = ringY + "px";
 
-            const currentDate = new Date();
+        requestAnimationFrame(animateCursor);
+    }
 
-            const currentExperienceMonths = Math.max(
+    animateCursor();
 
-                0,
+    document.documentElement.addEventListener("mouseleave", function() {
 
-                (currentDate.getFullYear() - joiningYear) * 12 +
+        cursor.style.opacity = "0";
+        cursorRing.style.opacity = "0";
+    });
 
-                currentDate.getMonth() - joiningMonth + 1
+    document.querySelectorAll("a, button").forEach(function(element) {
 
-            );
+        element.addEventListener("mouseenter", function() {
 
-            const totalExperience =
-
-                previousExperienceMonths +
-
-                currentExperienceMonths;
-
-            const experienceElement =
-                document.getElementById("exp");
-
-            if (experienceElement) {
-
-                experienceElement.textContent =
-                    totalExperience;
-
-            }
-
-        }
-
-        calculateExperience();
-
-        /* ====================================
-                MOBILE NAVIGATION
-        ===================================== */
-
-        const menuButton = document.getElementById("menu");
-
-        const navLinks = document.getElementById("navlinks");
-
-        function closeMenu() {
-
-            navLinks.classList.remove("open");
-
-            menuButton.setAttribute("aria-expanded", "false");
-
-            menuButton.innerHTML =
-                '<i class="fa-solid fa-bars"></i>';
-
-        }
-
-        menuButton.addEventListener("click", function () {
-
-            const isOpen =
-                navLinks.classList.toggle("open");
-
-            menuButton.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-
-            menuButton.innerHTML = isOpen
-
-                ? '<i class="fa-solid fa-xmark"></i>'
-
-                : '<i class="fa-solid fa-bars"></i>';
-
+            cursorRing.style.transform =
+                "translate(-50%,-50%) scale(1.5)";
         });
 
-        navLinks.querySelectorAll("a").forEach(function (link) {
+        element.addEventListener("mouseleave", function() {
 
-            link.addEventListener("click", closeMenu);
-
+            cursorRing.style.transform =
+                "translate(-50%,-50%) scale(1)";
         });
+    });
 
-        document.addEventListener("click", function (event) {
+} else {
 
-            if (
+    cursor.style.display = "none";
+    cursorRing.style.display = "none";
+}
 
-                !navLinks.contains(event.target) &&
+/* PARTICLE BACKGROUND */
 
-                !menuButton.contains(event.target)
+const canvas = document.getElementById("canvas-bg");
+const ctx = canvas.getContext("2d");
 
-            ) {
+if (ctx && !reducedMotion) {
 
-                closeMenu();
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let animationId = null;
 
-            }
+    function resizeCanvas() {
 
-        });
+        width = window.innerWidth;
+        height = window.innerHeight;
 
-        document.addEventListener("keydown", function (event) {
-
-            if (event.key === "Escape") {
-
-                closeMenu();
-
-            }
-
-        });
-
-        window.addEventListener("resize", function () {
-
-            if (window.innerWidth > 768) {
-
-                closeMenu();
-
-            }
-
-        });
-
-        /* ====================================
-                NAVBAR SCROLL EFFECT
-        ===================================== */
-
-        const navbar = document.getElementById("navbar");
-
-        function updateNavbar() {
-
-            navbar.classList.toggle(
-
-                "scrolled",
-
-                window.scrollY > 50
-
-            );
-
-        }
-
-        window.addEventListener(
-
-            "scroll",
-
-            updateNavbar,
-
-            { passive: true }
-
+        const ratio = Math.min(
+            window.devicePixelRatio || 1,
+            2
         );
 
-        updateNavbar();
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
 
-        /* ====================================
-                SCROLL REVEAL ANIMATION
-        ===================================== */
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-        const revealElements =
-            document.querySelectorAll(".reveal");
+        createParticles();
+    }
 
-        if (
+    function createParticles() {
 
-            !reducedMotion &&
+        particles = [];
 
-            "IntersectionObserver" in window
+        const count = width < 768 ? 35 : 85;
 
-        ) {
+        for (let i = 0; i < count; i++) {
 
-            document.documentElement.classList.add("js-motion");
-
-            const revealObserver = new IntersectionObserver(
-
-                function (entries, observer) {
-
-                    entries.forEach(function (entry) {
-
-                        if (entry.isIntersecting) {
-
-                            entry.target.classList.add("visible");
-
-                            observer.unobserve(entry.target);
-
-                        }
-
-                    });
-
-                },
-
-                {
-
-                    threshold: 0.08
-
-                }
-
-            );
-
-            revealElements.forEach(function (element) {
-
-                revealObserver.observe(element);
-
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                radius: Math.random() * 1.5 + 0.4,
+                alpha: Math.random() * 0.4 + 0.1
             });
-
-        } else {
-
-            revealElements.forEach(function (element) {
-
-                element.classList.add("visible");
-
-            });
-
         }
+    }
 
-        /* ====================================
-                SKILL BAR ANIMATION
-        ===================================== */
+    function animateParticles() {
 
-        const skillBars =
-            document.querySelectorAll(".skill-fill");
+        ctx.clearRect(0, 0, width, height);
 
-        if (
+        particles.forEach(function(p) {
 
-            !reducedMotion &&
+            p.x += p.vx;
+            p.y += p.vy;
 
-            "IntersectionObserver" in window
+            if (p.x < 0) p.x = width;
+            if (p.x > width) p.x = 0;
+            if (p.y < 0) p.y = height;
+            if (p.y > height) p.y = 0;
 
-        ) {
+            ctx.beginPath();
 
-            const skillObserver = new IntersectionObserver(
-
-                function (entries, observer) {
-
-                    entries.forEach(function (entry) {
-
-                        if (entry.isIntersecting) {
-
-                            entry.target.classList.add("animated");
-
-                            observer.unobserve(entry.target);
-
-                        }
-
-                    });
-
-                },
-
-                {
-
-                    threshold: 0.1
-
-                }
-
+            ctx.arc(
+                p.x,
+                p.y,
+                p.radius,
+                0,
+                Math.PI * 2
             );
 
-            skillBars.forEach(function (bar) {
+            ctx.fillStyle =
+                "rgba(56,189,248," + p.alpha + ")";
 
-                skillObserver.observe(bar);
+            ctx.fill();
+        });
 
-            });
+        for (let i = 0; i < particles.length; i++) {
 
-        } else {
+            for (let j = i + 1; j < particles.length; j++) {
 
-            skillBars.forEach(function (bar) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
 
-                bar.classList.add("animated");
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-            });
-
-        }
-
-        /* ====================================
-                TYPING ANIMATION
-        ===================================== */
-
-        const roles = [
-
-            "Java Developer",
-
-            "Software Developer",
-
-            "Backend Developer",
-
-            "Spring Boot Developer",
-
-            "Microservices Developer",
-
-            "REST API Developer",
-
-            "Full Stack Developer"
-
-        ];
-
-        const typedRole =
-            document.getElementById("typed-role");
-
-        let roleIndex = 0;
-
-        let characterIndex = 0;
-
-        let deleting = false;
-
-        function typeRole() {
-
-            const currentRole = roles[roleIndex];
-
-            if (deleting) {
-
-                characterIndex--;
-
-            } else {
-
-                characterIndex++;
-
-            }
-
-            typedRole.textContent =
-
-                "> " +
-
-                currentRole.substring(0, characterIndex);
-
-            const typingCursor =
-                document.createElement("span");
-
-            typingCursor.className = "cursor-blink";
-
-            typingCursor.textContent = " |";
-
-            typedRole.appendChild(typingCursor);
-
-            let speed = deleting ? 45 : 90;
-
-            if (
-
-                !deleting &&
-
-                characterIndex === currentRole.length
-
-            ) {
-
-                deleting = true;
-
-                speed = 1800;
-
-            } else if (
-
-                deleting &&
-
-                characterIndex === 0
-
-            ) {
-
-                deleting = false;
-
-                roleIndex = (roleIndex + 1) % roles.length;
-
-                speed = 300;
-
-            }
-
-            setTimeout(typeRole, speed);
-
-        }
-
-        if (!reducedMotion) {
-
-            typeRole();
-
-        } else {
-
-            typedRole.textContent = "> Java Developer";
-
-        }
-
-        /* ====================================
-                CUSTOM CURSOR
-        ===================================== */
-
-        const cursor =
-            document.getElementById("cursor");
-
-        const cursorRing =
-            document.getElementById("cursorRing");
-
-        const finePointer =
-            window.matchMedia("(pointer: fine)").matches;
-
-        if (finePointer && !reducedMotion) {
-
-            let mouseX = 0;
-
-            let mouseY = 0;
-
-            let ringX = 0;
-
-            let ringY = 0;
-
-            let initialized = false;
-
-            cursor.style.opacity = "0";
-
-            cursorRing.style.opacity = "0";
-
-            document.addEventListener(
-
-                "mousemove",
-
-                function (event) {
-
-                    mouseX = event.clientX;
-
-                    mouseY = event.clientY;
-
-                    if (!initialized) {
-
-                        ringX = mouseX;
-
-                        ringY = mouseY;
-
-                        initialized = true;
-
-                    }
-
-                    cursor.style.opacity = "1";
-
-                    cursorRing.style.opacity = "1";
-
-                    cursor.style.left = mouseX + "px";
-
-                    cursor.style.top = mouseY + "px";
-
-                },
-
-                { passive: true }
-
-            );
-
-            function animateCursor() {
-
-                ringX += (mouseX - ringX) * 0.15;
-
-                ringY += (mouseY - ringY) * 0.15;
-
-                cursorRing.style.left = ringX + "px";
-
-                cursorRing.style.top = ringY + "px";
-
-                requestAnimationFrame(animateCursor);
-
-            }
-
-            animateCursor();
-
-            document.documentElement.addEventListener(
-
-                "mouseleave",
-
-                function () {
-
-                    cursor.style.opacity = "0";
-
-                    cursorRing.style.opacity = "0";
-
-                }
-
-            );
-
-            document.querySelectorAll("a, button").forEach(
-
-                function (element) {
-
-                    element.addEventListener(
-
-                        "mouseenter",
-
-                        function () {
-
-                            cursorRing.style.transform =
-
-                                "translate(-50%, -50%) scale(1.5)";
-
-                            cursorRing.style.borderColor =
-
-                                "rgba(56,189,248,0.8)";
-
-                        }
-
-                    );
-
-                    element.addEventListener(
-
-                        "mouseleave",
-
-                        function () {
-
-                            cursorRing.style.transform =
-
-                                "translate(-50%, -50%) scale(1)";
-
-                            cursorRing.style.borderColor =
-
-                                "rgba(56,189,248,0.5)";
-
-                        }
-
-                    );
-
-                }
-
-            );
-
-        } else {
-
-            cursor.style.display = "none";
-
-            cursorRing.style.display = "none";
-
-        }
-
-        /* ====================================
-                PARTICLE BACKGROUND
-        ===================================== */
-
-        const canvas =
-            document.getElementById("canvas-bg");
-
-        const ctx = canvas.getContext("2d");
-
-        if (ctx && !reducedMotion) {
-
-            let width;
-
-            let height;
-
-            let particles = [];
-
-            let animationFrameId = null;
-
-            function resizeCanvas() {
-
-                width = window.innerWidth;
-
-                height = window.innerHeight;
-
-                const ratio = Math.min(
-
-                    window.devicePixelRatio || 1,
-
-                    2
-
-                );
-
-                canvas.width = width * ratio;
-
-                canvas.height = height * ratio;
-
-                canvas.style.width = width + "px";
-
-                canvas.style.height = height + "px";
-
-                ctx.setTransform(
-
-                    ratio, 0,
-
-                    0, ratio,
-
-                    0, 0
-
-                );
-
-            }
-
-            class Particle {
-
-                constructor() {
-
-                    this.reset();
-
-                }
-
-                reset() {
-
-                    this.x = Math.random() * width;
-
-                    this.y = Math.random() * height;
-
-                    this.radius = Math.random() * 1.5 + 0.3;
-
-                    this.vx = (Math.random() - 0.5) * 0.35;
-
-                    this.vy = (Math.random() - 0.5) * 0.35;
-
-                    this.alpha = Math.random() * 0.35 + 0.1;
-
-                }
-
-                update() {
-
-                    this.x += this.vx;
-
-                    this.y += this.vy;
-
-                    if (
-
-                        this.x < 0 ||
-
-                        this.x > width ||
-
-                        this.y < 0 ||
-
-                        this.y > height
-
-                    ) {
-
-                        this.reset();
-
-                    }
-
-                }
-
-                draw() {
+                if (distance < 110) {
 
                     ctx.beginPath();
 
-                    ctx.arc(
+                    ctx.strokeStyle =
+                        "rgba(56,189,248," +
+                        (0.08 * (1 - distance / 110)) + ")";
 
-                        this.x,
+                    ctx.lineWidth = 0.5;
 
-                        this.y,
-
-                        this.radius,
-
-                        0,
-
-                        Math.PI * 2
-
+                    ctx.moveTo(
+                        particles[i].x,
+                        particles[i].y
                     );
 
-                    ctx.fillStyle =
+                    ctx.lineTo(
+                        particles[j].x,
+                        particles[j].y
+                    );
 
-                        "rgba(56,189,248," + this.alpha + ")";
-
-                    ctx.fill();
-
+                    ctx.stroke();
                 }
-
             }
-
-            function initializeParticles() {
-
-                particles = [];
-
-                const count = width <= 768 ? 40 : 100;
-
-                for (let i = 0; i < count; i++) {
-
-                    particles.push(new Particle());
-
-                }
-
-            }
-
-            function drawLines() {
-
-                const maxDistance = 110;
-
-                for (let i = 0; i < particles.length; i++) {
-
-                    for (
-
-                        let j = i + 1;
-
-                        j < particles.length;
-
-                        j++
-
-                    ) {
-
-                        const dx =
-
-                            particles[i].x - particles[j].x;
-
-                        const dy =
-
-                            particles[i].y - particles[j].y;
-
-                        const distance =
-
-                            Math.sqrt(dx * dx + dy * dy);
-
-                        if (distance < maxDistance) {
-
-                            const opacity =
-
-                                0.06 *
-
-                                (1 - distance / maxDistance);
-
-                            ctx.beginPath();
-
-                            ctx.strokeStyle =
-
-                                "rgba(56,189,248," +
-
-                                opacity +
-
-                                ")";
-
-                            ctx.lineWidth = 0.5;
-
-                            ctx.moveTo(
-
-                                particles[i].x,
-
-                                particles[i].y
-
-                            );
-
-                            ctx.lineTo(
-
-                                particles[j].x,
-
-                                particles[j].y
-
-                            );
-
-                            ctx.stroke();
-
-                        }
-
-                    }
-
-                }
-
-            }
-
-            function animateParticles() {
-
-                ctx.clearRect(0, 0, width, height);
-
-                particles.forEach(function (particle) {
-
-                    particle.update();
-
-                    particle.draw();
-
-                });
-
-                drawLines();
-
-                animationFrameId =
-
-                    requestAnimationFrame(animateParticles);
-
-            }
-
-            resizeCanvas();
-
-            initializeParticles();
-
-            animateParticles();
-
-            window.addEventListener("resize", function () {
-
-                resizeCanvas();
-
-                initializeParticles();
-
-            });
-
-            document.addEventListener(
-
-                "visibilitychange",
-
-                function () {
-
-                    if (document.hidden) {
-
-                        if (animationFrameId !== null) {
-
-                            cancelAnimationFrame(animationFrameId);
-
-                            animationFrameId = null;
-
-                        }
-
-                    } else if (animationFrameId === null) {
-
-                        animateParticles();
-
-                    }
-
-                }
-
-            );
-
         }
 
-        /* ====================================
-                CONTACT FORM
-        ===================================== */
+        animationId = requestAnimationFrame(animateParticles);
+    }
 
-        const contactForm =
-            document.getElementById("contactForm");
+    resizeCanvas();
+    animateParticles();
 
-        const formStatus =
-            document.getElementById("formStatus");
+    window.addEventListener("resize", resizeCanvas);
 
-        contactForm.addEventListener(
+    document.addEventListener("visibilitychange", function() {
 
-            "submit",
+        if (document.hidden) {
 
-            function (event) {
-
-                event.preventDefault();
-
-                if (!contactForm.checkValidity()) {
-
-                    contactForm.reportValidity();
-
-                    return;
-
-                }
-
-                const name =
-
-                    document.getElementById("name").value.trim();
-
-                const email =
-
-                    document.getElementById("email").value.trim();
-
-                const subject =
-
-                    document.getElementById("subject").value.trim();
-
-                const message =
-
-                    document.getElementById("message").value.trim();
-
-                if (!name || !email || !subject || !message) {
-
-                    formStatus.textContent =
-
-                        "Please fill in all required fields.";
-
-                    formStatus.style.color = "#ef4444";
-
-                    return;
-
-                }
-
-                const recipient =
-
-                    "bhosaleabhishek2002@gmail.com";
-
-                const body =
-
-                    "Hello Abhishek,\n\n" +
-
-                    message +
-
-                    "\n\nRegards,\n" +
-
-                    name +
-
-                    "\nEmail: " +
-
-                    email;
-
-                const mailtoLink =
-
-                    "mailto:" + recipient +
-
-                    "?subject=" + encodeURIComponent(subject) +
-
-                    "&body=" + encodeURIComponent(body);
-
-                formStatus.textContent =
-
-                    "Opening your email application. Please send the message from there.";
-
-                formStatus.style.color = "#38bdf8";
-
-                window.location.href = mailtoLink;
-
+            if (animationId !== null) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
             }
 
-        );
+        } else if (animationId === null) {
 
-    </script>
+            animateParticles();
+        }
+    });
+}
+
+/* CONTACT FORM */
+
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+    }
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const subject =
+        document.getElementById("subject").value.trim();
+
+    const message =
+        document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+
+        formStatus.textContent =
+            "Please fill in all required fields.";
+
+        formStatus.style.color = "#f87171";
+
+        return;
+    }
+
+    const body =
+        "Hello Abhishek,\n\n" +
+        message +
+        "\n\nRegards,\n" +
+        name +
+        "\nEmail: " +
+        email;
+
+    const mailto =
+        "mailto:bhosaleabhishek2002@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    formStatus.textContent =
+        "Opening your email application. Please send the message from there.";
+
+    formStatus.style.color = "#34d399";
+
+    window.location.href = mailto;
+});
+
+</script>
 
 </body>
-
 </html>
