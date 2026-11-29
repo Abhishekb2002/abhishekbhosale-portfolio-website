@@ -1,295 +1,684 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abhishek Bhosale - Java Developer, Backend Engineer and Software Developer at WovV Technologies">
+
   <title>Abhishek Bhosale — Java Developer</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
-<canvas id="canvas-bg"></canvas>
+<canvas id="canvas-bg" aria-hidden="true"></canvas>
 
-<!-- ═══════════════════════════════════════════
-     NAVIGATION
-════════════════════════════════════════════ -->
+<!-- ================= NAVIGATION ================= -->
+
 <nav id="navbar">
   <div class="wrap">
     <div class="nav-inner">
-      <a href="#hero" class="logo">AB<span class="dot">.</span></a>
-      <ul>
+
+      <a href="#hero" class="logo">
+        AB<span class="dot">.</span>
+      </a>
+
+      <button id="menu" aria-label="Toggle navigation"
+              aria-expanded="false" aria-controls="navlinks">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul id="navlinks">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#resume">Resume</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="https://github.com/Abhishekb2002" target="_blank" class="nav-gh">
-          <i class="fab fa-github"></i> GitHub
-        </a></li>
+        <li>
+          <a href="https://github.com/Abhishekb2002"
+             target="_blank" rel="noopener noreferrer"
+             class="nav-gh">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </li>
       </ul>
+
     </div>
   </div>
 </nav>
 
-<!-- ═══════════════════════════════════════════
-     HERO
-════════════════════════════════════════════ -->
+<!-- ================= HERO ================= -->
+
 <section class="hero" id="hero">
+
   <div class="orb" style="width:500px;height:500px;background:var(--primary);top:-150px;right:10%"></div>
   <div class="orb" style="width:400px;height:400px;background:var(--accent);bottom:-100px;left:5%"></div>
+
   <div class="wrap">
     <div class="hero-grid">
-      <!-- Left: Text -->
+
       <div>
+
         <div class="hero-eyebrow">
-          <span class="pulse"></span> Available for opportunities
+          <span class="pulse"></span>
+          Software Developer at WovV Technologies
         </div>
+
         <h1 class="hero-name">
           Abhishek<br>
           <span class="highlight">Rajendra Bhosale</span>
         </h1>
-        <p class="hero-role" id="typed-role">&gt; Java Developer <span class="cursor-blink">|</span></p>
-        <p class="hero-desc">
-          Building robust, scalable backend systems and modern web experiences.
-          Passionate about clean code, performance, and solving real-world problems with
-          <strong style="color:var(--primary)">Spring Boot</strong>,
-          <strong style="color:var(--accent)">REST APIs</strong>, and
-          <strong style="color:var(--green)">React.js</strong>.
+
+        <p class="hero-role" id="typed-role">
+          &gt; Java Developer
         </p>
+
+        <p class="hero-desc">
+          Passionate Software Developer specializing in enterprise
+          backend applications, scalable REST APIs, database integration,
+          and microservices architecture.
+
+          Experienced in
+          <strong style="color:var(--primary)">Java</strong>,
+          <strong style="color:var(--accent)">Spring Boot</strong>,
+          <strong style="color:var(--green)">MySQL</strong>
+          and enterprise application development.
+        </p>
+
         <div class="hero-btns">
-          <a href="#contact" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Get In Touch</a>
-          <a href="https://github.com/Abhishekb2002" target="_blank" class="btn-ghost"><i class="fab fa-github"></i> GitHub</a>
-          <a href="https://drive.google.com/uc?export=download&id=1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx" target="_blank" class="btn-ghost"><i class="fa-solid fa-file-arrow-down"></i> Resume</a>
+
+          <a href="#contact" class="btn-primary">
+            <i class="fa-solid fa-paper-plane"></i>
+            Get In Touch
+          </a>
+
+          <a href="https://github.com/Abhishekb2002"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-ghost">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+
+          <a href="https://drive.google.com/uc?export=download&id=1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-ghost">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            Resume
+          </a>
+
         </div>
+
         <div class="hero-stats">
-          <div><div class="stat-num">0.8<span>+</span></div><div class="stat-label">Years Exp</div></div>
-          <div><div class="stat-num">6<span>+</span></div><div class="stat-label">Projects</div></div>
-          <div><div class="stat-num">10<span>+</span></div><div class="stat-label">Technologies</div></div>
+
+          <div>
+            <div class="stat-num" id="exp">9</div>
+            <div class="stat-label">Months Exp. (Approx.)</div>
+          </div>
+
+          <div>
+            <div class="stat-num">6<span>+</span></div>
+            <div class="stat-label">Projects</div>
+          </div>
+
+          <div>
+            <div class="stat-num">20<span>+</span></div>
+            <div class="stat-label">Technologies</div>
+          </div>
+
         </div>
       </div>
-      <!-- Right: Profile Card -->
+
+      <!-- Profile Image - Original image retained -->
+
       <div class="hero-card-wrap">
-        <span class="tech-float" style="top:12%;right:-10px">☕ Java</span>
-        <span class="tech-float" style="bottom:18%;left:-20px;animation-delay:2s">⚛️ React.js</span>
+
+        <span class="tech-float" style="top:12%;right:-10px">
+          ☕ Java
+        </span>
+
+        <span class="tech-float" style="bottom:18%;left:-20px;animation-delay:2s">
+          Spring Boot
+        </span>
+
         <div class="hero-card">
-          <img src="Abhi.jpeg" alt="Abhishek" class="hero-avatar"/>
-          <div class="hero-card-name">Abhishek Rajendra Bhosale</div>
-          <div class="hero-card-role">Java Developer</div>
-          <div class="hero-card-info">
-            <div class="info-row"><i class="fa-solid fa-location-dot"></i> Pune, Maharashtra, India</div>
-            <div class="info-row"><i class="fa-solid fa-graduation-cap"></i> BE Computer Science</div>
-            <div class="info-row">
-              <i class="fa-solid fa-circle" style="color:var(--green);font-size:.5rem"></i> Open to Work
-            </div>
+
+          <img src="Abhi.jpeg"
+               alt="Abhishek Rajendra Bhosale"
+               class="hero-avatar">
+
+          <div class="hero-card-name">
+            Abhishek Rajendra Bhosale
           </div>
+
+          <div class="hero-card-role">
+            Software Developer — Java
+          </div>
+
+          <div class="hero-card-info">
+
+            <div class="info-row">
+              <i class="fa-solid fa-building"></i>
+              WovV Technologies
+            </div>
+
+            <div class="info-row">
+              <i class="fa-solid fa-location-dot"></i>
+              Pune, Maharashtra, India
+            </div>
+
+            <div class="info-row">
+              <i class="fa-solid fa-graduation-cap"></i>
+              BE Computer Engineering
+            </div>
+
+            <div class="info-row">
+              <i class="fa-solid fa-circle"
+                 style="color:var(--green);font-size:.5rem"></i>
+              Currently Working
+            </div>
+
+          </div>
+
           <div class="hero-card-links">
-            <a href="https://github.com/Abhishekb2002" target="_blank" class="card-link card-link-gh">
+
+            <a href="https://github.com/Abhishekb2002"
+               target="_blank" rel="noopener noreferrer"
+               class="card-link card-link-gh">
               <i class="fab fa-github"></i> GitHub
             </a>
-            <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/" target="_blank" class="card-link card-link-li">
+
+            <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/"
+               target="_blank" rel="noopener noreferrer"
+               class="card-link card-link-li">
               <i class="fab fa-linkedin"></i> LinkedIn
             </a>
+
           </div>
         </div>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     ABOUT + SKILLS
-════════════════════════════════════════════ -->
+<!-- ================= ABOUT ================= -->
+
 <section class="about-section" id="about">
   <div class="wrap">
     <div class="about-grid">
-      <!-- About Text -->
+
       <div class="about-text reveal">
+
         <div class="section-label">About Me</div>
-        <h2 class="section-title">Crafting Code that<br>Scales &amp; Performs</h2>
+
+        <h2 class="section-title">
+          Crafting Code that<br>Scales &amp; Performs
+        </h2>
+
         <div class="section-line"></div>
-        <p>I'm a <strong>Java Developer</strong> with a strong foundation in backend engineering. I've worked across two companies — <strong>HulkHire</strong> and <strong>GrowingFlowers Software Solutions LLP</strong> — building production-grade applications using <strong>Spring Boot</strong>, secure <strong>REST APIs</strong>, and <strong>Microservices</strong> architecture.</p>
-        <p>I'm deeply interested in cloud infrastructure, distributed systems, and writing code that is not just functional but maintainable and elegant. I enjoy testing my code with <strong>Mockito</strong> and documenting APIs with Swagger. Always learning, always building.</p>
+
+        <p>
+          I am a <strong>Software Developer — Java</strong>
+          currently working at <strong>WovV Technologies</strong>,
+          contributing to enterprise backend applications,
+          REST API development, database integration,
+          and application maintenance.
+        </p>
+
+        <p>
+          My professional experience includes developing and
+          maintaining Java applications using Controller,
+          Service and DAO architecture, configurable business
+          rules, multitenant databases and third-party API integrations.
+        </p>
+
+        <p>
+          I have hands-on experience with MySQL database upgrades,
+          SQL query troubleshooting, API performance investigation,
+          Excel file processing, authentication, API testing,
+          and deployment validation.
+        </p>
+
+        <p>
+          Previously, I worked with
+          <strong>GrowingFlowers Software Solutions LLP</strong>
+          and <strong>HulkHire</strong>, developing backend services
+          using Spring Boot, Microservices, Hibernate and REST APIs.
+        </p>
+
         <div class="about-highlights">
+
           <div class="highlight-card">
             <i class="fa-solid fa-server"></i>
-            <h4>Backend Dev</h4>
-            <p>Spring Boot, REST APIs, Hibernate</p>
+            <h4>Backend Development</h4>
+            <p>Java, Spring Boot, JAX-RS, REST APIs</p>
           </div>
+
           <div class="highlight-card">
             <i class="fa-solid fa-cubes"></i>
             <h4>Microservices</h4>
-            <p>Modular, scalable architectures</p>
+            <p>Distributed systems and modular architecture</p>
           </div>
+
           <div class="highlight-card">
             <i class="fa-solid fa-database"></i>
-            <h4>Databases</h4>
-            <p>MySQL, PostgreSQL, MongoDB</p>
+            <h4>Database Engineering</h4>
+            <p>MySQL, PostgreSQL, Redis, SQL</p>
           </div>
+
           <div class="highlight-card">
-            <i class="fa-solid fa-layer-group"></i>
-            <h4>Full Stack</h4>
-            <p>React.js + Spring Boot</p>
+            <i class="fa-solid fa-cloud"></i>
+            <h4>Cloud &amp; DevOps</h4>
+            <p>AWS, Docker, Maven, Git, Dokploy</p>
           </div>
+
         </div>
       </div>
-      <!-- Skills -->
+
+      <!-- Technical Skills -->
+
       <div class="skills-column reveal">
+
         <div class="section-label">Technical Skills</div>
-        <h2 class="section-title" style="font-size:1.8rem">Expertise &amp;<br>Proficiency</h2>
+
+        <h2 class="section-title">
+          Expertise &amp; Proficiency
+        </h2>
+
         <div class="section-line"></div>
 
         <div class="skill-group">
-          <div class="skill-group-title">// Languages</div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name"><i class="fab fa-java"></i> Java</span>
-              <span class="skill-bar-pct">90%</span>
-            </div>
-            <div class="skill-track"><div class="skill-fill" style="--w:90%"></div></div>
+
+          <div class="skill-group-title">// Programming Languages</div>
+
+          <div class="tech-cloud">
+            <span class="tech-pill"><i class="fab fa-java"></i> Java 8 / 17</span>
+            <span class="tech-pill"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="tech-pill">SQL</span>
+            <span class="tech-pill">C / C++</span>
           </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name"><i class="fab fa-js"></i> JavaScript</span>
-              <span class="skill-bar-pct">75%</span>
-            </div>
-            <div class="skill-track"><div class="skill-fill" style="--w:75%"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name"><i class="fa-solid fa-code"></i> C / C++</span>
-              <span class="skill-bar-pct">70%</span>
-            </div>
-            <div class="skill-track"><div class="skill-fill" style="--w:70%"></div></div>
-          </div>
+
         </div>
 
         <div class="skill-group">
-          <div class="skill-group-title">// Frameworks &amp; Libraries</div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name"><i class="fa-solid fa-leaf"></i> Spring Boot</span>
-              <span class="skill-bar-pct">88%</span>
-            </div>
-            <div class="skill-track"><div class="skill-fill" style="--w:88%"></div></div>
+
+          <div class="skill-group-title">// Backend Development</div>
+
+          <div class="tech-cloud">
+            <span class="tech-pill">Spring Boot</span>
+            <span class="tech-pill">Spring MVC</span>
+            <span class="tech-pill">Spring Security</span>
+            <span class="tech-pill">Spring Data JPA</span>
+            <span class="tech-pill">Hibernate</span>
+            <span class="tech-pill">JAX-RS</span>
+            <span class="tech-pill">REST APIs</span>
+            <span class="tech-pill">Microservices</span>
+            <span class="tech-pill">JWT</span>
+            <span class="tech-pill">Apache Kafka</span>
           </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name"><i class="fab fa-react"></i> React.js</span>
-              <span class="skill-bar-pct">72%</span>
-            </div>
-            <div class="skill-track"><div class="skill-fill" style="--w:72%"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name"><i class="fa-solid fa-shield"></i> Hibernate / JPA</span>
-              <span class="skill-bar-pct">82%</span>
-            </div>
-            <div class="skill-track"><div class="skill-fill" style="--w:82%"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name"><i class="fa-solid fa-vial"></i> Mockito / JUnit</span>
-              <span class="skill-bar-pct">75%</span>
-            </div>
-            <div class="skill-track"><div class="skill-fill" style="--w:75%"></div></div>
-          </div>
+
         </div>
 
-        <div class="tech-cloud">
-          <span class="tech-pill"><i class="fa-solid fa-cubes"></i> Microservices</span>
-          <span class="tech-pill"><i class="fab fa-docker"></i> Docker</span>
-          <span class="tech-pill"><i class="fab fa-aws"></i> AWS</span>
-          <span class="tech-pill"><i class="fa-solid fa-database"></i> MySQL</span>
-          <span class="tech-pill"><i class="fa-solid fa-leaf"></i> MongoDB</span>
-          <span class="tech-pill"><i class="fa-solid fa-file-code"></i> Swagger</span>
-          <span class="tech-pill"><i class="fa-solid fa-flask"></i> Postman</span>
-          <span class="tech-pill"><i class="fab fa-git-alt"></i> Git</span>
-          <span class="tech-pill"><i class="fa-solid fa-key"></i> JWT / OAuth2</span>
-          <span class="tech-pill"><i class="fa-solid fa-vial"></i> Mockito</span>
+        <div class="skill-group">
+
+          <div class="skill-group-title">// Database Technologies</div>
+
+          <div class="tech-cloud">
+            <span class="tech-pill">MySQL 5.7 / 8.4</span>
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">MongoDB</span>
+            <span class="tech-pill">Redis</span>
+            <span class="tech-pill">Multitenant Database</span>
+          </div>
+
         </div>
+
+        <div class="skill-group">
+
+          <div class="skill-group-title">// Frontend Development</div>
+
+          <div class="tech-cloud">
+            <span class="tech-pill">React.js</span>
+            <span class="tech-pill">Angular</span>
+            <span class="tech-pill">HTML5</span>
+            <span class="tech-pill">CSS3</span>
+            <span class="tech-pill">JavaScript</span>
+          </div>
+
+        </div>
+
+        <div class="skill-group">
+
+          <div class="skill-group-title">// Cloud &amp; DevOps</div>
+
+          <div class="tech-cloud">
+            <span class="tech-pill">AWS EC2</span>
+            <span class="tech-pill">AWS S3</span>
+            <span class="tech-pill">AWS RDS</span>
+            <span class="tech-pill">Docker</span>
+            <span class="tech-pill">Jenkins</span>
+            <span class="tech-pill">Dokploy</span>
+            <span class="tech-pill">Apache Tomcat</span>
+            <span class="tech-pill">Maven</span>
+          </div>
+
+        </div>
+
+        <div class="skill-group">
+
+          <div class="skill-group-title">// Testing &amp; Development Tools</div>
+
+          <div class="tech-cloud">
+            <span class="tech-pill">Postman</span>
+            <span class="tech-pill">Swagger</span>
+            <span class="tech-pill">JUnit</span>
+            <span class="tech-pill">Mockito</span>
+            <span class="tech-pill">Git</span>
+            <span class="tech-pill">GitHub</span>
+            <span class="tech-pill">Eclipse</span>
+            <span class="tech-pill">MySQL Workbench</span>
+            <span class="tech-pill">ClickUp</span>
+          </div>
+
+        </div>
+
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     EXPERIENCE
-════════════════════════════════════════════ -->
+<!-- ================= EXPERIENCE ================= -->
+
 <section class="experience-section" id="experience">
-  <div class="orb" style="width:300px;height:300px;background:var(--accent);top:30%;right:0;opacity:.07"></div>
+
   <div class="wrap">
-    <div class="reveal" style="margin-bottom:1rem">
+
+    <div class="reveal">
       <div class="section-label">Work History</div>
-      <h2 class="section-title">Experience</h2>
+      <h2 class="section-title">Professional Experience</h2>
       <div class="section-line"></div>
     </div>
+
     <div class="timeline reveal">
-          <!-- GrowingFlowers -->
+
+      <!-- WovV Technologies -->
+
       <div class="timeline-item">
-        <div class="timeline-date"><i class="fa-solid fa-calendar"></i> Jul 2025 – Dec 2025</div>
+
+        <div class="timeline-date">
+          <i class="fa-solid fa-calendar"></i>
+          Sep 2026 – Present
+        </div>
+
         <div class="timeline-card">
-          <div class="timeline-role">Java Developer</div>
-          <div class="timeline-company"><i class="fa-solid fa-building"></i> GrowingFlowers Software Solutions LLP</div>
-          <span class="timeline-period"><i class="fa-solid fa-clock"></i> 6 months · Full-Time</span>
-          <div class="timeline-desc">
-            Developed and maintained production backend services using Spring Boot microservices architecture. Designed and implemented secure REST APIs with JWT authentication and role-based access control. Wrote unit tests using Mockito and JUnit, and integrated databases with Hibernate/JPA. Documented APIs using Swagger and conducted API testing with Postman.
+
+          <div class="timeline-role">
+            Software Developer — Java
           </div>
+
+          <div class="timeline-company">
+            <i class="fa-solid fa-building"></i>
+            WovV Technologies
+          </div>
+
+          <span class="timeline-period current-role">
+            <i class="fa-solid fa-circle"></i>
+            Currently Working · Full-Time
+          </span>
+
+          <div class="timeline-desc">
+
+            <p>
+              Working on enterprise Java backend applications
+              supporting retail, analytics, and business
+              intelligence platforms.
+            </p>
+
+            <ul class="experience-list">
+
+              <li>
+                Develop and maintain enterprise REST APIs using
+                Java, JAX-RS, Controller–Service–DAO architecture,
+                and configurable business-rule workflows.
+              </li>
+
+              <li>
+                Implement CRUD operations, request validation,
+                response mapping, authentication, and backend
+                business logic.
+              </li>
+
+              <li>
+                Implemented an IP geolocation API with multiple
+                third-party providers, automatic failover,
+                timeout handling, and response validation.
+              </li>
+
+              <li>
+                Enhanced API response structures to maintain
+                backward compatibility with existing frontend
+                applications.
+              </li>
+
+              <li>
+                Supported MySQL 8.4 migration through SQL
+                compatibility testing, JOIN troubleshooting,
+                GROUP BY validation, and regression testing.
+              </li>
+
+              <li>
+                Worked with multitenant database architecture
+                and tenant-specific application configurations.
+              </li>
+
+              <li>
+                Investigated and resolved backend issues related
+                to Excel file uploads, sales targets, footfall
+                targets, and voucher processing workflows.
+              </li>
+
+              <li>
+                Performed API performance analysis, backend
+                troubleshooting, log analysis, and SQL query
+                investigation.
+              </li>
+
+              <li>
+                Created reusable Postman API collections with
+                dynamic environment variables, request
+                validation, and response verification.
+              </li>
+
+              <li>
+                Collaborate with frontend developers, QA teams,
+                database engineers, and technical leads to
+                resolve application issues.
+              </li>
+
+              <li>
+                Participate in code reviews, Git-based
+                development workflows, deployment validation,
+                and SIT regression testing.
+              </li>
+
+            </ul>
+
+          </div>
+
           <div class="timeline-tags">
+            <span class="tag">Java 8</span>
+            <span class="tag">JAX-RS</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">MySQL 8.4</span>
+            <span class="tag">Redis</span>
+            <span class="tag">Apache Tomcat</span>
+            <span class="tag">Maven</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Dokploy</span>
+            <span class="tag">Postman</span>
+            <span class="tag">Git</span>
+            <span class="tag">Multitenancy</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- GrowingFlowers -->
+
+      <div class="timeline-item">
+
+        <div class="timeline-date">
+          <i class="fa-solid fa-calendar"></i>
+          Jul 2025 – Dec 2025
+        </div>
+
+        <div class="timeline-card">
+
+          <div class="timeline-role">Java Developer</div>
+
+          <div class="timeline-company">
+            <i class="fa-solid fa-building"></i>
+            GrowingFlowers Software Solutions LLP
+          </div>
+
+          <span class="timeline-period">
+            <i class="fa-solid fa-clock"></i>
+            6 Months · Full-Time
+          </span>
+
+          <div class="timeline-desc">
+
+            <ul class="experience-list">
+
+              <li>
+                Developed and maintained backend applications
+                using Java, Spring Boot, and Microservices.
+              </li>
+
+              <li>
+                Designed secure REST APIs using JWT
+                authentication and role-based access control.
+              </li>
+
+              <li>
+                Implemented database integrations using
+                Hibernate, Spring Data JPA, and MySQL.
+              </li>
+
+              <li>
+                Developed unit tests using JUnit and Mockito.
+              </li>
+
+              <li>
+                Documented REST APIs using Swagger and
+                performed API testing using Postman.
+              </li>
+
+            </ul>
+
+          </div>
+
+          <div class="timeline-tags">
+            <span class="tag">Java</span>
             <span class="tag">Spring Boot</span>
             <span class="tag">Microservices</span>
-            <span class="tag">REST API</span>
+            <span class="tag">REST APIs</span>
             <span class="tag">JWT</span>
-            <span class="tag">Mockito</span>
             <span class="tag">MySQL</span>
             <span class="tag">Hibernate</span>
+            <span class="tag">Mockito</span>
             <span class="tag">Swagger</span>
           </div>
+
         </div>
       </div>
 
       <!-- HulkHire -->
+
       <div class="timeline-item">
-        <div class="timeline-date"><i class="fa-solid fa-calendar"></i> Jul 2025 – Aug 2025</div>
+
+        <div class="timeline-date">
+          <i class="fa-solid fa-calendar"></i>
+          Jul 2025 – Aug 2025
+        </div>
+
         <div class="timeline-card">
+
           <div class="timeline-role">Java Developer</div>
-          <div class="timeline-company"><i class="fa-solid fa-building"></i> HulkHire</div>
-          <span class="timeline-period"><i class="fa-solid fa-clock"></i> 2 months · Internship / Contract</span>
-          <div class="timeline-desc">
-            Developed and contributed to backend services using Java and Spring Boot. Built and consumed REST APIs, worked on database integrations with MySQL, and participated in code reviews. Gained experience in real-world software delivery workflows and Agile methodology.
+
+          <div class="timeline-company">
+            <i class="fa-solid fa-building"></i>
+            HulkHire
           </div>
+
+          <span class="timeline-period">
+            <i class="fa-solid fa-clock"></i>
+            2 Months · Internship / Contract
+          </span>
+
+          <div class="timeline-desc">
+
+            <ul class="experience-list">
+              <li>Developed backend services using Java and Spring Boot.</li>
+              <li>Built and consumed REST APIs.</li>
+              <li>Worked on MySQL database integrations.</li>
+              <li>Participated in code reviews and Agile development.</li>
+            </ul>
+
+          </div>
+
           <div class="timeline-tags">
             <span class="tag">Java</span>
             <span class="tag">Spring Boot</span>
-            <span class="tag">REST API</span>
+            <span class="tag">REST APIs</span>
             <span class="tag">MySQL</span>
             <span class="tag">Git</span>
           </div>
+
         </div>
       </div>
 
-  
+      <!-- Txon -->
 
-      <!-- Txon Internship -->
       <div class="timeline-item">
-        <div class="timeline-date"><i class="fa-solid fa-calendar"></i> Feb 2023 – Mar 2023</div>
+
+        <div class="timeline-date">
+          <i class="fa-solid fa-calendar"></i>
+          Feb 2023 – Mar 2023
+        </div>
+
         <div class="timeline-card">
+
           <div class="timeline-role">Web Development Intern</div>
-          <div class="timeline-company"><i class="fa-solid fa-building"></i> Txon</div>
-          <span class="timeline-period"><i class="fa-solid fa-clock"></i> 2 months · Internship</span>
-          <div class="timeline-desc">
-            Built frontend web components and integrated APIs. Gained hands-on experience with HTML, CSS, JavaScript, and collaborative development using Git.
+
+          <div class="timeline-company">
+            <i class="fa-solid fa-building"></i>
+            Txon
           </div>
+
+          <span class="timeline-period">
+            2 Months · Internship
+          </span>
+
+          <div class="timeline-desc">
+            Developed responsive frontend components using
+            HTML, CSS and JavaScript. Gained practical experience
+            in API integration and collaborative development.
+          </div>
+
           <div class="timeline-tags">
             <span class="tag">HTML</span>
             <span class="tag">CSS</span>
             <span class="tag">JavaScript</span>
             <span class="tag">Git</span>
           </div>
+
         </div>
       </div>
 
@@ -297,29 +686,48 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     PROJECTS
-════════════════════════════════════════════ -->
+<!-- ================= PROJECTS ================= -->
+
 <section class="projects-section" id="projects">
+
   <div class="wrap">
-    <div class="reveal" style="text-align:center;margin-bottom:1rem">
+
+    <div class="reveal" style="text-align:center">
       <div class="section-label">Portfolio</div>
       <h2 class="section-title">Featured Projects</h2>
       <div class="section-line" style="margin:0 auto 3rem"></div>
     </div>
+
     <div class="projects-grid">
 
-      <!-- Smart Contract Management -->
+      <!-- Project 1 -->
+
       <div class="project-card reveal">
+
         <div class="project-top">
-          <div class="project-icon"><i class="fa-solid fa-file-contract"></i></div>
-          <div class="project-links">
-            <a href="https://github.com/Abhishekb2002/smart-contract-management" target="_blank" class="proj-link" title="GitHub Repo"><i class="fab fa-github"></i></a>
-            <a href="https://github.com/Abhishekb2002/smart-contract-management" target="_blank" class="proj-link" title="View Project"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+
+          <div class="project-icon">
+            <i class="fa-solid fa-file-contract"></i>
           </div>
+
+          <div class="project-links">
+            <a href="https://github.com/Abhishekb2002/smart-contract-management"
+               target="_blank" rel="noopener noreferrer"
+               class="proj-link" aria-label="Smart Contract GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+
         </div>
+
         <div class="project-title">Smart Contract Management</div>
-        <div class="project-desc">Full-stack contract management system with complete CRUD operations, JWT-based authentication, and role-based access control built on a robust Spring Boot REST API backend.</div>
+
+        <div class="project-desc">
+          Full-stack contract management system with complete
+          CRUD operations, JWT authentication, role-based access
+          control, and Spring Boot REST APIs.
+        </div>
+
         <div class="project-stack">
           <span class="stack-tag">Spring Boot</span>
           <span class="stack-tag">Thymeleaf</span>
@@ -327,57 +735,105 @@
           <span class="stack-tag">MySQL</span>
           <span class="stack-tag">JWT</span>
         </div>
+
       </div>
 
-      <!-- Image Generation GAN -->
+      <!-- Project 2 -->
+
       <div class="project-card reveal">
+
         <div class="project-top">
-          <div class="project-icon"><i class="fa-solid fa-brain"></i></div>
-          <div class="project-links">
-            <a href="https://github.com/Abhishekb2002/image-generation-gan" target="_blank" class="proj-link" title="GitHub Repo"><i class="fab fa-github"></i></a>
-            <a href="https://github.com/Abhishekb2002/image-generation-gan" target="_blank" class="proj-link" title="View Project"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+
+          <div class="project-icon">
+            <i class="fa-solid fa-brain"></i>
           </div>
+
+          <a href="https://github.com/Abhishekb2002/image-generation-gan"
+             target="_blank" rel="noopener noreferrer"
+             class="proj-link" aria-label="GAN GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+
         </div>
+
         <div class="project-title">Image Generation Using GAN</div>
-        <div class="project-desc">GAN implementation for realistic image synthesis. Python/ML backend paired with a React.js frontend for real-time image generation and interactive display.</div>
+
+        <div class="project-desc">
+          Machine learning application for realistic image
+          generation using Generative Adversarial Networks
+          with an interactive React.js frontend.
+        </div>
+
         <div class="project-stack">
           <span class="stack-tag">Python</span>
           <span class="stack-tag">Machine Learning</span>
           <span class="stack-tag">React.js</span>
           <span class="stack-tag">GAN</span>
         </div>
+
       </div>
 
-      <!-- Student Management System -->
+      <!-- Project 3 -->
+
       <div class="project-card reveal">
+
         <div class="project-top">
-          <div class="project-icon"><i class="fa-solid fa-user-graduate"></i></div>
-          <div class="project-links">
-            <a href="https://github.com/Abhishekb2002/student-management-system" target="_blank" class="proj-link" title="GitHub Repo"><i class="fab fa-github"></i></a>
-            <a href="https://github.com/Abhishekb2002/student-management-system" target="_blank" class="proj-link" title="View Project"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+
+          <div class="project-icon">
+            <i class="fa-solid fa-user-graduate"></i>
           </div>
+
+          <a href="https://github.com/Abhishekb2002/student-management-system"
+             target="_blank" rel="noopener noreferrer"
+             class="proj-link" aria-label="Student Management GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+
         </div>
+
         <div class="project-title">Student Management System</div>
-        <div class="project-desc">Full-stack application for managing students, courses and academic performance. Spring Boot REST API integrated seamlessly with a React.js frontend dashboard.</div>
+
+        <div class="project-desc">
+          Full-stack application for managing student records,
+          courses, and academic performance using Spring Boot
+          REST APIs and React.js.
+        </div>
+
         <div class="project-stack">
-          <span class="stack-tag">React.js</span>
           <span class="stack-tag">Spring Boot</span>
+          <span class="stack-tag">React.js</span>
           <span class="stack-tag">Hibernate</span>
           <span class="stack-tag">MySQL</span>
         </div>
+
       </div>
 
-      <!-- Hospital Management System -->
+      <!-- Project 4 -->
+
       <div class="project-card reveal">
+
         <div class="project-top">
-          <div class="project-icon"><i class="fa-solid fa-hospital"></i></div>
-          <div class="project-links">
-            <a href="https://github.com/Abhishekb2002/hospital-management-system" target="_blank" class="proj-link" title="GitHub Repo"><i class="fab fa-github"></i></a>
-            <a href="https://github.com/Abhishekb2002/hospital-management-system" target="_blank" class="proj-link" title="View Project"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+
+          <div class="project-icon">
+            <i class="fa-solid fa-hospital"></i>
           </div>
+
+          <a href="https://github.com/Abhishekb2002/hospital-management-system"
+             target="_blank" rel="noopener noreferrer"
+             class="proj-link" aria-label="Hospital Management GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+
         </div>
+
         <div class="project-title">Hospital Management System</div>
-        <div class="project-desc">Comprehensive hospital management platform to handle patient records, doctor scheduling, appointment booking, and billing. Secure role-based access for admins, doctors, and patients.</div>
+
+        <div class="project-desc">
+          Hospital management platform supporting patient records,
+          doctor scheduling, appointment booking, billing,
+          and secure role-based access.
+        </div>
+
         <div class="project-stack">
           <span class="stack-tag">Spring Boot</span>
           <span class="stack-tag">React.js</span>
@@ -385,353 +841,455 @@
           <span class="stack-tag">Hibernate</span>
           <span class="stack-tag">JWT</span>
         </div>
+
       </div>
 
-      <!-- Job Portal App -->
+      <!-- Project 5 -->
+
       <div class="project-card reveal">
+
         <div class="project-top">
-          <div class="project-icon"><i class="fa-solid fa-briefcase"></i></div>
-          <div class="project-links">
-            <a href="https://github.com/Abhishekb2002/job-portal-app" target="_blank" class="proj-link" title="GitHub Repo"><i class="fab fa-github"></i></a>
-            <a href="https://github.com/Abhishekb2002/job-portal-app" target="_blank" class="proj-link" title="View Project"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+
+          <div class="project-icon">
+            <i class="fa-solid fa-briefcase"></i>
           </div>
+
+          <a href="https://github.com/Abhishekb2002/job-portal-app"
+             target="_blank" rel="noopener noreferrer"
+             class="proj-link" aria-label="Job Portal GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+
         </div>
+
         <div class="project-title">Job Portal Application</div>
-        <div class="project-desc">Full-stack job portal with separate dashboards for job seekers and employers. Features include job posting, application management, search/filter by role &amp; location, and resume upload.</div>
+
+        <div class="project-desc">
+          Full-stack job portal with employer and job seeker
+          dashboards, job posting, application management,
+          search filters, and resume upload.
+        </div>
+
         <div class="project-stack">
           <span class="stack-tag">Spring Boot</span>
           <span class="stack-tag">React.js</span>
           <span class="stack-tag">MySQL</span>
-          <span class="stack-tag">REST API</span>
+          <span class="stack-tag">REST APIs</span>
           <span class="stack-tag">JWT</span>
         </div>
+
       </div>
 
-      <!-- Portfolio App -->
+      <!-- Project 6 -->
+
       <div class="project-card reveal">
+
         <div class="project-top">
-          <div class="project-icon"><i class="fa-solid fa-address-card"></i></div>
-          <div class="project-links">
-            <a href="https://github.com/Abhishekb2002" target="_blank" class="proj-link" title="GitHub Repo"><i class="fab fa-github"></i></a>
-            <a href="https://github.com/Abhishekb2002" target="_blank" class="proj-link" title="View Project"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+
+          <div class="project-icon">
+            <i class="fa-solid fa-address-card"></i>
           </div>
+
+          <a href="https://github.com/Abhishekb2002"
+             target="_blank" rel="noopener noreferrer"
+             class="proj-link" aria-label="Portfolio GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+
         </div>
+
         <div class="project-title">Portfolio Website</div>
-        <div class="project-desc">This very portfolio — a production-grade personal site with animated particle background, typed text effects, custom cursor, smooth scroll reveal, and a fully responsive dark theme.</div>
+
+        <div class="project-desc">
+          Responsive professional portfolio with animated
+          particle background, dynamic typing effects,
+          custom cursor, and modern dark theme.
+        </div>
+
         <div class="project-stack">
           <span class="stack-tag">HTML5</span>
           <span class="stack-tag">CSS3</span>
           <span class="stack-tag">JavaScript</span>
           <span class="stack-tag">Canvas API</span>
         </div>
+
       </div>
 
     </div>
 
     <div class="projects-cta">
-      <a href="https://github.com/Abhishekb2002" target="_blank" class="btn-ghost">
-        <i class="fab fa-github"></i> View All Projects on GitHub
+
+      <a href="https://github.com/Abhishekb2002"
+         target="_blank" rel="noopener noreferrer"
+         class="btn-ghost">
+
+        <i class="fab fa-github"></i>
+        View All Projects on GitHub
+
       </a>
+
     </div>
+
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     EDUCATION
-════════════════════════════════════════════ -->
+<!-- ================= EDUCATION ================= -->
+
 <section class="education-section" id="education">
+
   <div class="wrap">
-    <div class="reveal" style="text-align:center;margin-bottom:1rem">
+
+    <div class="reveal" style="text-align:center">
       <div class="section-label">Academic</div>
       <h2 class="section-title">Education</h2>
       <div class="section-line" style="margin:0 auto 3rem"></div>
     </div>
+
     <div class="edu-grid">
+
       <div class="edu-card reveal">
-        <div class="edu-degree">BE — Computer Science</div>
-        <div class="edu-school">Smt. Kashibai Navale College Of Engineering, Pune</div>
-        <div class="edu-year"><i class="fa-solid fa-calendar-days"></i> 2021 – 2024</div>
+
+        <div class="edu-degree">
+          Bachelor of Engineering — Computer Engineering
+        </div>
+
+        <div class="edu-school">
+          Smt. Kashibai Navale College of Engineering, Pune
+        </div>
+
+        <div class="edu-year">
+          <i class="fa-solid fa-calendar-days"></i>
+          2021 – 2024
+        </div>
+
+        <p class="edu-result">
+          Savitribai Phule Pune University
+        </p>
+
+        <p class="edu-result">
+          75% — First Class with Distinction
+        </p>
+
       </div>
+
       <div class="edu-card reveal">
-        <div class="edu-degree">HSC — Higher Secondary</div>
-        <div class="edu-school">Dada Patil College, Karjat</div>
-        <div class="edu-year"><i class="fa-solid fa-calendar-days"></i> 2019 – 2020</div>
+
+        <div class="edu-degree">
+          HSC — Higher Secondary
+        </div>
+
+        <div class="edu-school">
+          Dada Patil College, Karjat
+        </div>
+
+        <div class="edu-year">
+          <i class="fa-solid fa-calendar-days"></i>
+          2019 – 2020
+        </div>
+
       </div>
+
       <div class="edu-card reveal">
-        <div class="edu-degree">SSC — Secondary School</div>
-        <div class="edu-school">D M M V, Nimgaon</div>
-        <div class="edu-year"><i class="fa-solid fa-calendar-days"></i> 2017 – 2018</div>
+
+        <div class="edu-degree">
+          SSC — Secondary School
+        </div>
+
+        <div class="edu-school">
+          D M M V, Nimgaon
+        </div>
+
+        <div class="edu-year">
+          <i class="fa-solid fa-calendar-days"></i>
+          2017 – 2018
+        </div>
+
+        <p class="edu-result">79.2%</p>
+
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     RESUME
-════════════════════════════════════════════ -->
+<!-- ================= RESUME ================= -->
+
 <section class="resume-section" id="resume">
+
   <div class="wrap">
-    <div class="reveal" style="text-align:center;margin-bottom:1rem">
+
+    <div class="reveal" style="text-align:center">
       <div class="section-label">Download</div>
       <h2 class="section-title">My Resume</h2>
       <div class="section-line" style="margin:0 auto 3rem"></div>
     </div>
+
     <div class="resume-box reveal">
+
       <div class="resume-preview">
-        <div class="resume-icon"><i class="fa-solid fa-file-pdf"></i></div>
+
+        <div class="resume-icon">
+          <i class="fa-solid fa-file-pdf"></i>
+        </div>
+
         <h3>Abhishek Bhosale — Resume</h3>
-        <p>Java Developer · Spring Boot · Microservices · REST APIs · React.js<br>Full professional resume with experience, projects &amp; skills.</p>
+
+        <p>
+          Java Developer · Backend Development · Spring Boot
+          · Microservices · REST APIs
+        </p>
+
         <div class="resume-meta">
-          <div class="resume-meta-item"><i class="fa-solid fa-file"></i> PDF Format</div>
-          <div class="resume-meta-item"><i class="fa-solid fa-calendar"></i> Updated 2025</div>
-          <div class="resume-meta-item"><i class="fab fa-java"></i> Java Developer</div>
+
+          <div class="resume-meta-item">
+            <i class="fa-solid fa-file"></i>
+            PDF Format
+          </div>
+
+          <div class="resume-meta-item">
+            <i class="fab fa-java"></i>
+            Java Developer
+          </div>
+
         </div>
+
         <div class="resume-btns">
-          <a href="https://drive.google.com/uc?export=download&id=1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx" target="_blank" class="btn-download">
-            <i class="fa-solid fa-file-arrow-down"></i> Download PDF
+
+          <a href="https://drive.google.com/uc?export=download&id=1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-download">
+
+            <i class="fa-solid fa-file-arrow-down"></i>
+            Download PDF
+
           </a>
-          <a href="https://drive.google.com/file/d/1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx/view?usp=sharing" target="_blank" class="btn-view">
-            <i class="fa-solid fa-eye"></i> View on Drive
+
+          <a href="https://drive.google.com/file/d/1yl9KesF4LLJOZ__sm17C-YeFTOdj6Bwx/view?usp=sharing"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-view">
+
+            <i class="fa-solid fa-eye"></i>
+            View Resume
+
           </a>
+
         </div>
+
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     CONTACT
-════════════════════════════════════════════ -->
+<!-- ================= CONTACT ================= -->
+
 <section class="contact-section" id="contact">
-  <div class="orb" style="width:400px;height:400px;background:var(--primary);bottom:-100px;left:10%;opacity:.08"></div>
+
   <div class="wrap">
-    <div class="reveal" style="text-align:center;margin-bottom:1rem">
+
+    <div class="reveal" style="text-align:center">
+
       <div class="section-label">Get In Touch</div>
       <h2 class="section-title">Let's Connect</h2>
       <div class="section-line" style="margin:0 auto 3rem"></div>
+
     </div>
+
     <div class="contact-grid">
-      <!-- Left: Info -->
+
       <div class="contact-text reveal">
-        <p>I'm currently open to new opportunities — full-time roles, freelance projects, or just a great conversation about technology. My inbox is always open. Let's build something amazing together!</p>
+
+        <p>
+          Interested in connecting with fellow developers,
+          discussing backend technologies, professional
+          opportunities, and innovative software solutions.
+          Feel free to reach out!
+        </p>
+
         <div class="contact-items">
+
           <div class="contact-item">
-            <div class="ci-icon"><i class="fa-solid fa-envelope"></i></div>
+
+            <div class="ci-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+
             <div class="ci-text">
               <small>Email</small>
-              <a href="/cdn-cgi/l/email-protection#92f3f0fafbe1faf7f9f0fafde1f3fef7a0a2a2a0d2f5fff3fbfebcf1fdff"><span class="__cf_email__" data-cfemail="f495969c9d879c919f969c9b87959891c6c4c4c6b49399959d98da979b99">[email&#160;protected]</span></a>
+              <a href="mailto:bhosaleabhishek2002@gmail.com">
+                bhosaleabhishek2002@gmail.com
+              </a>
             </div>
+
           </div>
+
           <div class="contact-item">
-            <div class="ci-icon"><i class="fa-solid fa-phone"></i></div>
+
+            <div class="ci-icon">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+
             <div class="ci-text">
               <small>Phone</small>
-              <span>+91-8010018653</span>
+              <a href="tel:+918010018653">+91-8010018653</a>
             </div>
+
           </div>
+
           <div class="contact-item">
-            <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+
+            <div class="ci-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
             <div class="ci-text">
               <small>Location</small>
               <span>Pune, Maharashtra, India</span>
             </div>
+
           </div>
+
         </div>
+
         <div class="contact-socials">
-          <a href="https://github.com/Abhishekb2002" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="mailto:bhosaleabhishek2002@gmail.com" class="social-icon" title="Email"><i class="fa-solid fa-envelope"></i></a>
+
+          <a href="https://github.com/Abhishekb2002"
+             target="_blank" rel="noopener noreferrer"
+             class="social-icon" aria-label="GitHub">
+
+            <i class="fab fa-github"></i>
+
+          </a>
+
+          <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/"
+             target="_blank" rel="noopener noreferrer"
+             class="social-icon" aria-label="LinkedIn">
+
+            <i class="fab fa-linkedin-in"></i>
+
+          </a>
+
+          <a href="mailto:bhosaleabhishek2002@gmail.com"
+             class="social-icon" aria-label="Email">
+
+            <i class="fa-solid fa-envelope"></i>
+
+          </a>
+
         </div>
+
       </div>
-      <!-- Right: Form -->
-      <div class="contact-form reveal">
-        <h3><i class="fa-solid fa-message" style="color:var(--primary);margin-right:.5rem"></i>Send a Message</h3>
+
+      <!-- Contact Form -->
+
+      <form class="contact-form reveal" id="contactForm">
+
+        <h3>
+          <i class="fa-solid fa-message"
+             style="color:var(--primary)"></i>
+          Send a Message
+        </h3>
+
         <div class="form-group">
-          <label>Your Name</label>
-          <input type="text" placeholder="John Doe"/>
+
+          <label for="name">Your Name</label>
+
+          <input id="name"
+                 name="name"
+                 type="text"
+                 placeholder="John Doe"
+                 required>
+
         </div>
+
         <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" placeholder="john@example.com"/>
+
+          <label for="email">Email Address</label>
+
+          <input id="email"
+                 name="email"
+                 type="email"
+                 placeholder="john@example.com"
+                 required>
+
         </div>
+
         <div class="form-group">
-          <label>Subject</label>
-          <input type="text" placeholder="Job Opportunity / Collaboration"/>
+
+          <label for="subject">Subject</label>
+
+          <input id="subject"
+                 name="subject"
+                 type="text"
+                 placeholder="Job Opportunity / Collaboration"
+                 required>
+
         </div>
+
         <div class="form-group">
-          <label>Message</label>
-          <textarea placeholder="Hi Abhishek, I'd like to discuss..."></textarea>
+
+          <label for="message">Message</label>
+
+          <textarea id="message"
+                    name="message"
+                    placeholder="Hi Abhishek, I'd like to discuss..."
+                    required></textarea>
+
         </div>
-        <button class="btn-send" onclick="handleSend(this)">
-          <i class="fa-solid fa-paper-plane"></i> Send Message
+
+        <button class="btn-send" type="submit">
+
+          <i class="fa-solid fa-paper-plane"></i>
+          Send via Email
+
         </button>
-      </div>
+
+        <p id="formStatus" role="status">
+          Opens your email application with a prefilled message.
+        </p>
+
+      </form>
+
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     FOOTER
-════════════════════════════════════════════ -->
+<!-- ================= FOOTER ================= -->
+
 <footer>
+
   <div class="wrap">
+
     <div class="footer-inner">
-      <p>© 2025 <strong style="color:#fff">Abhishek Bhosale</strong> · Java Developer</p>
-      <p>Built with ❤️ ·
-        <a href="https://github.com/Abhishekb2002" target="_blank">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/" target="_blank">LinkedIn</a>
+
+      <p>
+        © <span id="year">2026</span>
+        <strong style="color:#fff">Abhishek Bhosale</strong>
+        · Software Developer — Java
       </p>
+
+      <p>
+
+        Built with ❤️ ·
+
+        <a href="https://github.com/Abhishekb2002"
+           target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+
+        ·
+
+        <a href="https://www.linkedin.com/in/abhishek-bhosale-778a90221/"
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+
+      </p>
+
     </div>
   </div>
 </footer>
 
-<!-- ═══════════════════════════════════════════
-     JAVASCRIPT
-════════════════════════════════════════════ -->
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-/* ── CUSTOM CURSOR ── */
-const cursor = document.getElementById('cursor');
-const ring   = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
+<script src="script.js" defer></script>
 
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx - 5 + 'px';
-  cursor.style.top  = my - 5 + 'px';
-});
-
-(function animRing() {
-  rx += (mx - rx) * 0.12;
-  ry += (my - ry) * 0.12;
-  ring.style.left = rx - 18 + 'px';
-  ring.style.top  = ry - 18 + 'px';
-  requestAnimationFrame(animRing);
-})();
-
-document.querySelectorAll('a, button').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    ring.style.transform   = 'scale(1.6)';
-    ring.style.borderColor = 'rgba(56,189,248,.8)';
-  });
-  el.addEventListener('mouseleave', () => {
-    ring.style.transform   = 'scale(1)';
-    ring.style.borderColor = 'rgba(56,189,248,.5)';
-  });
-});
-
-/* ── PARTICLE CANVAS ── */
-const canvas = document.getElementById('canvas-bg');
-const ctx    = canvas.getContext('2d');
-let W, H, pts = [];
-
-function resize() {
-  W = canvas.width  = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
-
-class Pt {
-  constructor() { this.reset(); }
-  reset() {
-    this.x  = Math.random() * W;
-    this.y  = Math.random() * H;
-    this.r  = Math.random() * 1.5 + 0.3;
-    this.vx = (Math.random() - 0.5) * 0.35;
-    this.vy = (Math.random() - 0.5) * 0.35;
-    this.a  = Math.random() * 0.35 + 0.1;
-  }
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(56,189,248,${this.a})`;
-    ctx.fill();
-  }
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
-  }
-}
-
-for (let i = 0; i < 130; i++) pts.push(new Pt());
-
-function drawLines() {
-  for (let i = 0; i < pts.length; i++) {
-    for (let j = i + 1; j < pts.length; j++) {
-      const dx = pts[i].x - pts[j].x;
-      const dy = pts[i].y - pts[j].y;
-      const d  = Math.sqrt(dx * dx + dy * dy);
-      if (d < 110) {
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(56,189,248,${0.06 * (1 - d / 110)})`;
-        ctx.lineWidth   = 0.5;
-        ctx.moveTo(pts[i].x, pts[i].y);
-        ctx.lineTo(pts[j].x, pts[j].y);
-        ctx.stroke();
-      }
-    }
-  }
-}
-
-(function anim() {
-  ctx.clearRect(0, 0, W, H);
-  pts.forEach(p => { p.update(); p.draw(); });
-  drawLines();
-  requestAnimationFrame(anim);
-})();
-
-/* ── NAVBAR SCROLL ── */
-window.addEventListener('scroll', () => {
-  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50);
-});
-
-/* ── SCROLL REVEAL ── */
-const revObs = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 80);
-      revObs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(r => revObs.observe(r));
-
-/* ── SKILL BARS ── */
-const skillObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.querySelectorAll('.skill-fill').forEach(b => b.classList.add('animated'));
-    }
-  });
-}, { threshold: 0.3 });
-document.querySelectorAll('.skills-column').forEach(el => skillObs.observe(el));
-
-/* ── TYPED ROLE TEXT ── */
-const roles  = ['Java Developer', 'Spring Boot Engineer', 'Microservices Architect', 'Backend Developer', 'Full Stack Dev'];
-let ri = 0, ci = 0, del = false;
-const roleEl = document.getElementById('typed-role');
-
-function type() {
-  const cur = roles[ri];
-  if (!del) {
-    roleEl.innerHTML = `&gt; ${cur.slice(0, ci + 1)} <span class="cursor-blink">|</span>`;
-    ci++;
-    if (ci === cur.length) { del = true; setTimeout(type, 2000); return; }
-  } else {
-    roleEl.innerHTML = `&gt; ${cur.slice(0, ci - 1)} <span class="cursor-blink">|</span>`;
-    ci--;
-    if (ci === 0) { del = false; ri = (ri + 1) % roles.length; }
-  }
-  setTimeout(type, del ? 60 : 100);
-}
-type();
-
-/* ── SEND BUTTON FEEDBACK ── */
-function handleSend(btn) {
-  btn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
-  btn.style.background = 'var(--green)';
-  setTimeout(() => {
-    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
-    btn.style.background = '';
-  }, 3
+</body>
+</html>
